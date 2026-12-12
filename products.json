@@ -82,5 +82,71 @@
     },
     "image": "pet-food-pack.jpg",
     "category": "all"
+  },
+  {
+    "id": 7,
+    "name": "شامبو لطيف للحيوانات",
+    "price": 14,
+    "emoji": "🧴",
+    "translations": {
+      "en": "Gentle pet shampoo"
+    },
+    "category": "grooming",
+    "image": ""
+  },
+  {
+    "id": 8,
+    "name": "مشط لإزالة الشعر المتساقط",
+    "price": 11,
+    "emoji": "🪮",
+    "translations": {
+      "en": "Deshedding pet comb"
+    },
+    "category": "grooming",
+    "image": ""
+  },
+  {
+    "id": 9,
+    "name": "منشفة تجفيف للحيوانات",
+    "price": 13,
+    "emoji": "🧺",
+    "translations": {
+      "en": "Pet drying towel"
+    },
+    "category": "grooming",
+    "image": ""
+  },
+  {
+    "id": 10,
+    "name": "فرشاة تنظيف الفرو",
+    "price": 12,
+    "emoji": "🪥",
+    "translations": {
+      "en": "Pet grooming brush"
+    },
+    "category": "grooming",
+    "image": ""
+  },
+  {
+    "id": 11,
+    "name": "قصافة أظافر للحيوانات",
+    "price": 10,
+    "emoji": "✂️",
+    "translations": {
+      "en": "Pet nail clipper"
+    },
+    "category": "grooming",
+    "image": ""
+  },
+  {
+    "id": 12,
+    "name": "قفاز العناية بالفرو",
+    "price": 9,
+    "emoji": "🧤",
+    "translations": {
+      "en": "Pet grooming glove"
+    },
+    "category": "grooming",
+    "image": ""
   }
 ]
