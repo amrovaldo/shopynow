@@ -1,83 +1,78 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopynow</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; display: flex; min-height: 100vh; }
-    
-    .sidebar { width: 250px; background-color: #2c3e50; color: white; padding: 20px; display: flex; flex-direction: column; }
-    .sidebar h2 { font-size: 1.5rem; margin-bottom: 30px; border-bottom: 1px solid #34495e; padding-bottom: 10px; }
-    .sidebar nav ul { list-style: none; }
-    .sidebar nav ul li { margin-bottom: 15px; }
-    .sidebar nav ul li a { color: #bdc3c7; text-decoration: none; font-size: 1.1rem; transition: color 0.3s; }
-    .sidebar nav ul li a:hover { color: white; }
-
-    .main-content { flex: 1; padding: 40px; overflow-y: auto; }
-    header { margin-bottom: 40px; border-bottom: 2px solid #ddd; padding-bottom: 20px; }
-    header h1 { font-size: 2.5rem; color: #2c3e50; }
-
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .product-card { background: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
-    .product-card:hover { transform: translateY(-5px); }
-    .product-image { width: 100%; height: 200px; background-color: #eee; display: flex; align-items: center; justify-content: center; color: #888; font-weight: bold; }
-    .product-info { padding: 15px; flex-grow: 1; }
-    .product-title { font-size: 1.2rem; margin-bottom: 10px; }
-    .product-price { font-size: 1.1rem; color: #007bff; font-weight: bold; margin-bottom: 15px; }
-    .buy-btn { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
-    .buy-btn:hover { background-color: #218838; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopynow - متجرك الإلكتروني</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background-color: #2c3e50; color: white; padding: 20px; display: flex; flex-direction: column; }
+        .sidebar h2 { font-size: 1.5rem; margin-bottom: 30px; border-bottom: 1px solid #34495e; padding-bottom: 10px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 15px; }
+        .sidebar ul li a { color: #bdc3c7; text-decoration: none; display: block; padding: 10px; border-radius: 4px; transition: 0.2s; }
+        .sidebar ul li a:hover { background-color: #34495e; color: white; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid #ddd; padding-bottom: 20px; text-align: center; }
+        header h1 { font-size: 2.5rem; color: #2c3e50; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image { width: 100%; height: 200px; background-color: #eee; display: flex; align-items: center; justify-content: center; color: #888; font-weight: bold; }
+        .product-info { padding: 15px; flex-grow: 1; }
+        .product-title { font-size: 1.2rem; margin-bottom: 10px; }
+        .product-price { font-size: 1.1rem; color: #007bff; font-weight: bold; margin-bottom: 15px; }
+        .buy-btn { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+        .buy-btn:hover { background-color: #218838; }
+    </style>
 </head>
 <body>
 
-  <aside class="sidebar">
-    <h2>Shopynow</h2>
-    <nav>
-      <ul>
-        <li><a href="#">الرئيسية</a></li>
-        <li><a href="#">المنتجات</a></li>
-        <li><a href="#">عن المتجر</a></li>
-        <li><a href="#">تواصل معنا</a></li>
-      </ul>
-    </nav>
-  </aside>
+    <aside class="sidebar">
+        <h2>Shopynow</h2>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">المنتجات</a></li>
+                <li><a href="#">عن المتجر</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </aside>
 
-  <main class="main-content">
-    <header>
-      <h1>مرحباً بكم في متجرنا</h1>
-    </header>
+    <main class="main-content">
+        <header>
+            <h1>مرحباً بكم في متجرنا</h1>
+        </header>
 
-    <div class="products-grid">
-      <div class="product-card">
-        <div class="product-image">صورة المنتج 1</div>
-        <div class="product-info">
-          <h2 class="product-title">منتج رقم 1</h2>
-          <p class="product-price">100 دولار</p>
-          <button class="buy-btn" onclick="alert('تمت الإضافة للسلة')">شراء</button>
+        <div class="products-grid" id="products-grid">
+            <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
         </div>
-      </div>
+    </main>
 
-      <div class="product-card">
-        <div class="product-image">صورة المنتج 2</div>
-        <div class="product-info">
-          <h2 class="product-title">منتج رقم 2</h2>
-          <p class="product-price">150 دولار</p>
-          <button class="buy-btn" onclick="alert('تمت الإضافة للسلة')">شراء</button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-image">صورة المنتج 3</div>
-        <div class="product-info">
-          <h2 class="product-title">منتج رقم 3</h2>
-          <p class="product-price">200 دولار</p>
-          <button class="buy-btn" onclick="alert('تمت الإضافة للسلة')">شراء</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('products.json')
+                .then(response => response.json())
+                .then(products => {
+                    const grid = document.getElementById('products-grid');
+                    grid.innerHTML = products.map(product => `
+                        <div class="product-card">
+                            <div class="product-image">صورة المنتج ${product.id}</div>
+                            <div class="product-info">
+                                <h2 class="product-title">${product.name}</h2>
+                                <p class="product-price">${product.price} دولار</p>
+                                <button class="buy-btn" onclick="alert('تمت الإضافة للسلة')">شراء</button>
+                            </div>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading products:', error));
+        });
+    </script>
 </body>
 </html>
+
+
+
