@@ -1,16 +1,16 @@
 [
   {
     "id": 1,
-    "name": "لعبة كرة للكلاب",
+    "name": "طوق قابل للتعديل",
     "price": 12,
     "emoji": "🎾",
     "translations": {
-      "en": "Dog ball toy",
+      "en": "Adjustable pet collar",
       "fr": "Balle pour chien",
       "es": "Pelota para perro",
       "de": "Hundeball"
     },
-    "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=85"
+    "image": "dog-collar.jpg"
   },
   {
     "id": 2,
@@ -18,63 +18,63 @@
     "price": 18,
     "emoji": "🥣",
     "translations": {
-      "en": "Pet feeding bowl",
+      "en": "Pet food bowl",
       "fr": "Gamelle pour animaux",
       "es": "Comedero para mascotas",
       "de": "Futternapf"
     },
-    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=85"
+    "image": "pet-food-bowl.jpg"
   },
   {
     "id": 3,
-    "name": "طوق قابل للتعديل",
+    "name": "سرير مريح للحيوانات",
     "price": 15,
     "emoji": "🐕",
     "translations": {
-      "en": "Adjustable pet collar",
+      "en": "Cozy pet bed",
       "fr": "Collier réglable",
       "es": "Collar ajustable",
       "de": "Verstellbares Halsband"
     },
-    "image": "https://images.unsplash.com/photo-1551717743-49959800b1f6?w=600&q=85"
+    "image": "pet-bed.jpg"
   },
   {
     "id": 4,
-    "name": "لعبة ريشة للقطط",
+    "name": "لعبة حبل للكلاب",
     "price": 9,
     "emoji": "🐈",
     "translations": {
-      "en": "Cat feather wand",
+      "en": "Dog rope toy",
       "fr": "Jouet plume pour chat",
       "es": "Juguete de plumas para gatos",
       "de": "Katzenangel"
     },
-    "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=85"
+    "image": "rope-toy.jpg"
   },
   {
     "id": 5,
-    "name": "فرشاة تنظيف الفرو",
+    "name": "شجرة خدش وتسلق للقطط",
     "price": 22,
     "emoji": "🪮",
     "translations": {
-      "en": "Pet grooming brush",
+      "en": "Cat tree and scratching post",
       "fr": "Brosse de toilettage",
       "es": "Cepillo para mascotas",
       "de": "Fellbürste"
     },
-    "image": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&q=85"
+    "image": "cat-tree.jpg"
   },
   {
     "id": 6,
-    "name": "سرير مريح للحيوانات",
+    "name": "عبوة طعام للحيوانات",
     "price": 49,
     "emoji": "🛏️",
     "translations": {
-      "en": "Cozy pet bed",
+      "en": "Pet food pack",
       "fr": "Lit confortable pour animaux",
       "es": "Cama cómoda para mascotas",
       "de": "Gemütliches Haustierbett"
     },
-    "image": "https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=600&q=85"
+    "image": "pet-food-pack.jpg"
   }
 ]
