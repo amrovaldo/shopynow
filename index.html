@@ -21,6 +21,7 @@
         .sidebar ul li a:hover { background-color: #34495e; color: white; }
         .main-content { flex: 1; padding: 40px; overflow-y: auto; }
         header { margin-bottom: 40px; border-bottom: 1px solid #ddd; padding-bottom: 20px; text-align: center; }
+        .language-picker { position: fixed; top: 12px; left: 12px; z-index: 999; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 10px; max-width: 145px; }
         header h1 { font-size: 2.5rem; color: #2c3e50; }
         .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
         .product-card { background: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
@@ -36,23 +37,24 @@
 <body>
 
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <select class="language-picker" id="language-picker" aria-label="Select language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh">中文</option></select>
     <div class="menu-backdrop" id="menu-backdrop"></div>
     <aside class="sidebar" id="sidebar" aria-hidden="true">
         <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">×</button>
         <h2>Shopynow</h2>
         <nav>
             <ul>
-                <li><a href="#">الرئيسية</a></li>
-                <li><a href="#">المنتجات</a></li>
-                <li><a href="#">عن المتجر</a></li>
-                <li><a href="#">تواصل معنا</a></li>
+                <li><a href="#" data-i18n="home">الرئيسية</a></li>
+                <li><a href="#" data-i18n="products">المنتجات</a></li>
+                <li><a href="#" data-i18n="about">عن المتجر</a></li>
+                <li><a href="#" data-i18n="contact">تواصل معنا</a></li>
             </ul>
         </nav>
     </aside>
 
     <main class="main-content">
         <header>
-            <h1>مرحباً بكم في متجرنا</h1>
+            <h1 data-i18n="welcome">مرحباً بكم في متجرنا</h1>
         </header>
 
         <div class="products-grid" id="products-grid">
@@ -71,21 +73,40 @@
             backdrop.addEventListener('click', () => setMenu(false));
             sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
             document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+            const translations = {"ar":{"home":"الرئيسية","products":"المنتجات","about":"عن المتجر","contact":"تواصل معنا","welcome":"مرحباً بكم في متجرنا","image":"صورة المنتج","currency":"دولار","buy":"شراء","added":"تمت الإضافة للسلة","open":"فتح القائمة","close":"إغلاق القائمة"},"en":{"home":"Home","products":"Products","about":"About us","contact":"Contact us","welcome":"Welcome to our store","image":"Product image","currency":"USD","buy":"Buy","added":"Added to cart","open":"Open menu","close":"Close menu"},"fr":{"home":"Accueil","products":"Produits","about":"À propos","contact":"Contact","welcome":"Bienvenue dans notre boutique","image":"Image du produit","currency":"USD","buy":"Acheter","added":"Ajouté au panier","open":"Ouvrir le menu","close":"Fermer le menu"},"es":{"home":"Inicio","products":"Productos","about":"Nosotros","contact":"Contacto","welcome":"Bienvenido a nuestra tienda","image":"Imagen del producto","currency":"USD","buy":"Comprar","added":"Añadido al carrito","open":"Abrir menú","close":"Cerrar menú"},"de":{"home":"Startseite","products":"Produkte","about":"Über uns","contact":"Kontakt","welcome":"Willkommen in unserem Shop","image":"Produktbild","currency":"USD","buy":"Kaufen","added":"Zum Warenkorb hinzugefügt","open":"Menü öffnen","close":"Menü schließen"},"pt":{"home":"Início","products":"Produtos","about":"Sobre nós","contact":"Contato","welcome":"Bem-vindo à nossa loja","image":"Imagem do produto","currency":"USD","buy":"Comprar","added":"Adicionado ao carrinho","open":"Abrir menu","close":"Fechar menu"},"it":{"home":"Home","products":"Prodotti","about":"Chi siamo","contact":"Contatti","welcome":"Benvenuto nel nostro negozio","image":"Immagine prodotto","currency":"USD","buy":"Acquista","added":"Aggiunto al carrello","open":"Apri menu","close":"Chiudi menu"},"tr":{"home":"Ana sayfa","products":"Ürünler","about":"Hakkımızda","contact":"İletişim","welcome":"Mağazamıza hoş geldiniz","image":"Ürün görseli","currency":"USD","buy":"Satın al","added":"Sepete eklendi","open":"Menüyü aç","close":"Menüyü kapat"},"hi":{"home":"होम","products":"उत्पाद","about":"हमारे बारे में","contact":"संपर्क","welcome":"हमारे स्टोर में आपका स्वागत है","image":"उत्पाद की छवि","currency":"USD","buy":"खरीदें","added":"कार्ट में जोड़ा गया","open":"मेनू खोलें","close":"मेनू बंद करें"},"ur":{"home":"ہوم","products":"مصنوعات","about":"ہمارے بارے میں","contact":"رابطہ","welcome":"ہمارے اسٹور میں خوش آمدید","image":"مصنوعے کی تصویر","currency":"USD","buy":"خریدیں","added":"کارٹ میں شامل کر دیا","open":"مینو کھولیں","close":"مینو بند کریں"},"zh":{"home":"首页","products":"商品","about":"关于我们","contact":"联系我们","welcome":"欢迎来到我们的商店","image":"商品图片","currency":"美元","buy":"购买","added":"已加入购物车","open":"打开菜单","close":"关闭菜单"}};
+            const picker = document.getElementById('language-picker');
+            let productData = [];
+            let language = localStorage.getItem('shopynow-language') || (navigator.language || 'ar').split('-')[0];
+            if (!translations[language]) language = 'ar';
+            picker.value = language;
+            const tr = key => (translations[language] || translations.ar)[key];
+            function renderProducts() {
+                const grid = document.getElementById('products-grid');
+                grid.replaceChildren();
+                productData.forEach(product => {
+                    const card = document.createElement('div'); card.className = 'product-card';
+                    const image = document.createElement('div'); image.className = 'product-image'; image.textContent = tr('image') + ' ' + product.id;
+                    const info = document.createElement('div'); info.className = 'product-info';
+                    const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
+                    const price = document.createElement('p'); price.className = 'product-price'; price.textContent = product.price + ' ' + tr('currency');
+                    const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = tr('buy'); buy.addEventListener('click', () => alert(tr('added')));
+                    info.append(name, price, buy); card.append(image, info); grid.append(card);
+                });
+            }
+            function applyLanguage() {
+                document.documentElement.lang = language;
+                document.documentElement.dir = ['ar','ur'].includes(language) ? 'rtl' : 'ltr';
+                document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+                document.title = 'Shopynow - ' + tr('home');
+                toggle.setAttribute('aria-label', tr('open'));
+                document.getElementById('menu-close').setAttribute('aria-label', tr('close'));
+                renderProducts();
+            }
+            picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
+            applyLanguage();
             fetch('products.json')
-                .then(response => response.json())
-                .then(products => {
-                    const grid = document.getElementById('products-grid');
-                    grid.innerHTML = products.map(product => `
-                        <div class="product-card">
-                            <div class="product-image">صورة المنتج ${product.id}</div>
-                            <div class="product-info">
-                                <h2 class="product-title">${product.name}</h2>
-                                <p class="product-price">${product.price} دولار</p>
-                                <button class="buy-btn" onclick="alert('تمت الإضافة للسلة')">شراء</button>
-                            </div>
-                        </div>
-                    `).join('');
-                })
+                .then(response => { if (!response.ok) throw new Error('Unable to load products'); return response.json(); })
+                .then(products => { productData = products; renderProducts(); })
                 .catch(error => console.error('Error loading products:', error));
         });
     </script>
