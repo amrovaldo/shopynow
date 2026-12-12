@@ -135,6 +135,7 @@
           .cart-bar{bottom:78px}
         }
         @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product-card{transition:none}}
+.feature-link{display:flex;align-items:center;justify-content:center;color:#214b38;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}.feature-link:hover{background:#edf5ee;transform:translateY(-2px)}.feature-link:focus-visible{outline:3px solid #6da784;outline-offset:3px}.collection-header{background:#eaf1e9;padding:24px;border-radius:14px;margin:12px 0 25px}.collection-header h1{font-size:clamp(1.5rem,4vw,2.4rem);color:#214b38}.collection-back{display:inline-block;color:#214b38;margin-bottom:12px;text-decoration:underline;font-weight:650}.collection-header[hidden],.collection-home-hidden{display:none!important}
     </style>
 </head>
 <body>
@@ -163,7 +164,8 @@
     <div class="shop-header"><div class="shop-brand">🐾 Shopynow<small>Pet Supplies & Accessories</small></div></div>
     <main class="main-content">
         <section class="hero"><h1 data-i18n="welcome">كل ما يحتاجه حيوانك الأليف 🐾</h1><p id="hero-subtitle">اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.</p><a href="#products" id="hero-cta">تصفح المنتجات</a></section>
-        <div class="features"><div class="feature" id="feature-one">🐶 مستلزمات الكلاب</div><div class="feature" id="feature-two">🐱 مستلزمات القطط</div><div class="feature" id="feature-three">🧸 ألعاب وإكسسوارات</div></div>
+        <div class="features" id="home-features"><a class="feature feature-link" id="feature-one" href="?category=dogs">🐶 مستلزمات الكلاب</a><a class="feature feature-link" id="feature-two" href="?category=cats">🐱 مستلزمات القطط</a><a class="feature feature-link" id="feature-three" href="?category=accessories">🧸 ألعاب وإكسسوارات</a></div>
+        <section class="collection-header" id="collection-header" hidden><a class="collection-back" href="./" id="collection-back">← العودة للرئيسية</a><h1 id="collection-title"></h1><p id="collection-description"></p></section>
         <h2 class="section-title" id="products">منتجاتنا</h2>
 
         <div class="catalog-tools"><input class="catalog-search" id="catalog-search" type="search" placeholder="ابحث عن منتج..." aria-label="Search products"><div class="category-filters" id="category-filters"></div></div>
@@ -191,7 +193,8 @@
             const petLabels = {ar:['كل ما يحتاجه حيوانك الأليف 🐾','اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.','تصفح المنتجات','🐶 مستلزمات الكلاب','🐱 مستلزمات القطط','🧸 ألعاب وإكسسوارات','منتجات الحيوانات الأليفة'],en:['Everything your pet needs 🐾','Discover accessories, toys, feeding and care essentials for cats and dogs.','Explore products','🐶 Dog essentials','🐱 Cat essentials','🧸 Toys & accessories','Pet products'],fr:['Tout pour votre animal 🐾','Accessoires, jouets et articles pour chiens et chats.','Voir les produits','🐶 Pour chiens','🐱 Pour chats','🧸 Jouets et accessoires','Produits pour animaux'],es:['Todo para tu mascota 🐾','Accesorios, juguetes y artículos para perros y gatos.','Ver productos','🐶 Para perros','🐱 Para gatos','🧸 Juguetes y accesorios','Productos para mascotas'],de:['Alles für dein Haustier 🐾','Zubehör, Spielzeug und Pflege für Hunde und Katzen.','Produkte ansehen','🐶 Für Hunde','🐱 Für Katzen','🧸 Spielzeug und Zubehör','Haustierprodukte']};
             const picker = document.getElementById('language-picker');
             let productData = [];
-            let category = 'all';
+            const requestedCategory = new URLSearchParams(window.location.search).get('category');
+            let category = ['dogs','cats','accessories','grooming','feeding','comfort'].includes(requestedCategory) ? requestedCategory : 'all';
             let searchTerm = '';
             let cart = {};
             const catalogSearch = document.getElementById('catalog-search');
@@ -199,9 +202,21 @@
             const cartBar = document.getElementById('cart-bar');
             const cartDetails = document.getElementById('cart-details');
             const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',grooming:'العناية والنظافة',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',grooming:'Grooming & care',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
+            function updateCollectionView(){
+                const collection=category!=='all' && new URLSearchParams(window.location.search).has('category');
+                const t=uiText();const header=document.getElementById('collection-header');
+                header.hidden=!collection;
+                document.querySelector('.hero').classList.toggle('collection-home-hidden',collection);
+                document.getElementById('home-features').classList.toggle('collection-home-hidden',collection);
+                if(collection){
+                    document.getElementById('collection-title').textContent=(category==='dogs'?'🐶 ':category==='cats'?'🐱 ':'🧸 ')+(t[category]||category);
+                    document.getElementById('collection-description').textContent=language==='ar'?'تصفح المنتجات المناسبة لهذا القسم':'Explore products in this collection';
+                    document.getElementById('collection-back').textContent=language==='ar'?'← العودة للرئيسية':'← Back to home';
+                }
+            }
             function renderFilters() {
                 const t=uiText(); categoryFilters.replaceChildren();
-                ['all','dogs','cats','grooming'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;renderFilters();renderProducts()};categoryFilters.append(b)});
+                ['all','dogs','cats','grooming'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;const url=new URL(window.location.href);if(key==='all')url.searchParams.delete('category');else url.searchParams.set('category',key);window.history.pushState({},'',url);updateCollectionView();renderFilters();renderProducts()};categoryFilters.append(b)});
                 catalogSearch.placeholder=t.search;
             }
             function renderCart(){
@@ -266,10 +281,12 @@
                 document.querySelector('[data-i18n="welcome"]').textContent = labels[0];
                 ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i+1]; });
                 document.getElementById('store-note').textContent = language === 'ar' ? 'هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.' : 'Preview only: indicative currency conversions, not final prices. Checkout is not yet available.';
+                updateCollectionView();
                 renderFilters();
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
+            window.addEventListener('popstate',()=>{const c=new URLSearchParams(window.location.search).get('category');category=['dogs','cats','accessories','grooming','feeding','comfort'].includes(c)?c:'all';updateCollectionView();renderFilters();renderProducts()});
             applyLanguage();
             fetch('products.json')
                 .then(response => { if (!response.ok) throw new Error('Unable to load products'); return response.json(); })
