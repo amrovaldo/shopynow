@@ -50,6 +50,19 @@
         .buy-btn:hover { background:#2546bb; }
         .footer { text-align:center; margin-top:60px; padding:25px; border-top:1px solid #dce3ef; color:#718096; }
         @media(max-width:600px) { .main-content { padding:70px 14px 40px; } .hero { padding:35px 22px; margin:8px 0 18px; } .features { grid-template-columns:1fr; gap:9px; margin-bottom:30px; } .feature { padding:13px; } .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .product-image { height:140px; } .product-info { padding:12px; } .product-title { font-size:1rem; } }
+        body { background:#faf9f6; color:#26352f; }
+        .hero { background:linear-gradient(110deg,#183d32,#326b55); border-radius:9px; min-height:340px; padding:70px 7%; }
+        .hero h1 { font-size:clamp(2rem,4vw,3.6rem); }
+        .hero a { color:#214d3a; border-radius:5px; }
+        .feature { border-radius:4px; box-shadow:none; }
+        .product-card { border-radius:6px; box-shadow:none; }
+        .product-image { background:#f0f2ed; font-size:0; }
+        .product-image img { width:100%; height:100%; object-fit:cover; display:block; }
+        .product-price { color:#285441; }
+        .buy-btn { background:#285441; border-radius:5px; }
+        .buy-btn:hover { background:#1b3e30; }
+        .store-note { margin-top:30px; font-size:.9rem; line-height:1.8; color:#69746b; }
+        @media(max-width:600px) { .hero { padding:40px 24px; } }
     </style>
 </head>
 <body>
@@ -78,6 +91,7 @@
         <div class="products-grid" id="products-grid">
             <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
         </div>
+        <p class="store-note" id="store-note">هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.</p>
         <footer class="footer">© Shopynow</footer>
     </main>
 
@@ -105,7 +119,7 @@
                 grid.replaceChildren();
                 productData.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; image.textContent = product.emoji || (tr('image') + ' ' + product.id);
+                    const image = document.createElement('div'); image.className = 'product-image'; if (product.image) { const img = document.createElement('img'); img.src = product.image; img.alt = product.name; img.loading = 'lazy'; image.append(img); } else { image.style.fontSize = '3rem'; image.textContent = product.emoji || tr('image'); }
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = product.price + ' ' + tr('currency');
@@ -124,6 +138,7 @@
                 const labels = petLabels[language] || petLabels.en;
                 document.querySelector('[data-i18n="welcome"]').textContent = labels[0];
                 ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i+1]; });
+                document.getElementById('store-note').textContent = language === 'ar' ? 'هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.' : 'Preview only: sample products and prices. Checkout is not yet available.';
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
