@@ -152,10 +152,10 @@
             const categoryFilters = document.getElementById('category-filters');
             const cartBar = document.getElementById('cart-bar');
             const cartDetails = document.getElementById('cart-details');
-            const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
+            const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',grooming:'العناية والنظافة',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',grooming:'Grooming & care',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
             function renderFilters() {
                 const t=uiText(); categoryFilters.replaceChildren();
-                ['all','dogs','cats'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;renderFilters();renderProducts()};categoryFilters.append(b)});
+                ['all','dogs','cats','grooming'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;renderFilters();renderProducts()};categoryFilters.append(b)});
                 catalogSearch.placeholder=t.search;
             }
             function renderCart(){
@@ -199,7 +199,7 @@
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
                 visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&q=80'; photo.alt = product.name; photo.loading = 'lazy'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; image.append(photo);
+                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = product.name; photo.loading = 'lazy'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
