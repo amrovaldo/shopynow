@@ -1,0 +1,19 @@
+
+@media (max-width: 768px) {
+body {
+padding-top: 60px; /* Adjust based on your header height */
+}
+.mobile-menu {
+position: fixed;
+top: 0;
+right: -100%;
+width: 80%;
+height: 100%;
+background-color: #1b2a38;
+transition: right 0.3s ease;
+z-index: 1000;
+}
+.mobile-menu.open {
+right: 0;
+}
+}
