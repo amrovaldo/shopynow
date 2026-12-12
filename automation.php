@@ -1,221 +1,410 @@
 <?php
-// GitHub Actions Automation Script - Full HTML/CSS Update
 
-// 1. Initialize API headers and connection
-$githubToken = getenv('GITHUB_TOKEN');
-$repo = getenv('GITHUB_REPOSITORY'); // e.g. "username/repo"
-$branch = 'main';
 
-if (!$githubToken || !$repo) {
-    die("Error: Missing GITHUB_TOKEN or GITHUB_REPOSITORY environment variable.\n");
+// GitHub Actions Automation Script - Full AI Agent for Shopynow
+
+
+​$githubToken = getenv('GITHUB_TOKEN');
+
+
+$geminiKey   = getenv('GENIMI_API_KEY') ?: getenv('GEMINI_API_KEY');
+
+
+$repo        = getenv('GITHUB_REPOSITORY');
+
+
+$branch      = 'main';
+
+
+​if (!$githubToken || !$repo) { die("Error: Missing GITHUB_TOKEN or GITHUB_REPOSITORY.\n"); }
+
+
+if (!$geminiKey) { die("Error: Missing GENIMI_API_KEY in GitHub Secrets.\n"); }
+
+
+​function getGitHubFile($token, $repo, $branch, $path) {
+
+
+$url = "https://api.github.com/repos/{$repo}/contents/{$path}?ref={$branch}";
+
+
+$ch = curl_init($url);
+
+
+curl_setopt_array($ch, [
+
+
+CURLOPT_RETURNTRANSFER => true,
+
+
+CURLOPT_HTTPHEADER => [
+
+
+"Authorization: token {$token}",
+
+
+"User-Agent: PHP-AI-Agent",
+
+
+"Accept: application/vnd.github.v3+json"
+
+
+]
+
+
+]);
+
+
+$res = curl_exec($ch);
+
+
+$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+
+curl_close($ch);
+
+
+​if ($code === 200) {
+
+
+$data = json_decode($res, true);
+
+
+return [
+
+
+'sha'     => $data['sha'] ?? '',
+
+
+'content' => isset($data['content']) ? base64_decode($data['content']) : ''
+
+
+];
+
+
 }
 
-echo "Automation task started.\n";
 
-// 3. GitHub API Function: Update or Create File
-function updateGitHubFile($token, $repo, $branch, $path, $content, $commitMessage) {
-    $url = "https://api.github.com/repos/{$repo}/contents/{$path}";
+return ['sha' => '', 'content' => ''];
 
-    // Check if file exists to get its SHA
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        "Authorization: token {$token}",
-        "User-Agent: PHP-Automation-Script",
-        "Accept: application/vnd.github.v3+json"
-    ]);
 
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    $sha = '';
-    if ($httpCode == 200) {
-        $fileData = json_decode($response, true);
-        $sha = $fileData['sha'] ?? '';
-    }
-
-    // Prepare payload
-    $payload = [
-        'message' => $commitMessage,
-        'content' => base64_encode($content),
-        'branch' => $branch
-    ];
-
-    if (!empty($sha)) {
-        $payload['sha'] = $sha;
-    }
-
-    // Send PUT request to create/update file
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        "Authorization: token {$token}",
-        "User-Agent: PHP-Automation-Script",
-        "Accept: application/vnd.github.v3+json",
-        "Content-Type: application/json"
-    ]);
-
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    return $httpCode >= 200 && $httpCode < 300;
 }
 
-// HTML Content for Hamburger Menu and Language Selector
-$htmlContent = '<!DOCTYPE html>
-<html lang="ar">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopynow</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <!-- Header / Navbar -->
-    <header class="navbar">
-        <div class="logo">Shopynow</div>
-        
-        <!-- Hamburger Button -->
-        <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+​function updateGitHubFile($token, $repo, $branch, $path, $content, $message, $sha = '') {
 
-        <!-- Navigation Menu -->
-        <nav class="nav-menu" id="navMenu">
-            <ul>
-                <li><a href="#">الرئيسية</a></li>
-                <li><a href="#">المنتجات</a></li>
-                <li><a href="#">عن المتجر</a></li>
-                <li><a href="#">تواصل معنا</a></li>
-            </ul>
-        </nav>
 
-        <!-- Language Selector -->
-        <div class="language-selector">
-            <select id="langSelect" onchange="changeLanguage()">
-                <option value="ar">العربية</option>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
-            </select>
-        </div>
-    </header>
+$url = "https://api.github.com/repos/{$repo}/contents/{$path}";
 
-    <!-- Main Content -->
-    <main>
-        <h1>مرحباً بكم في متجرنا</h1>
-        <div class="products">
-            <div class="product-card">
-                <p>صورة المنتج 1</p>
-                <h3>منتج رقم 1</h3>
-                <p>100 دولار</p>
-                <button>شراء</button>
-            </div>
-        </div>
-    </main>
 
-    <script>
-        function toggleMenu() {
-            const menu = document.getElementById("navMenu");
-            menu.classList.toggle("open");
-        }
+$payload = [
 
-        function changeLanguage() {
-            const lang = document.getElementById("langSelect").value;
-            alert("تم تغيير اللغة إلى: " + lang);
-            // أضف هنا منطق تغيير النصوص حسب اللغة
-        }
-    </script>
-</body>
-</html>';
 
-// CSS Content for responsive mobile menu
-$cssContent = '
-body {
-    font-family: sans-serif;
-    margin: 0;
-    padding: 0;
+'message' => $message,
+
+
+'content' => base64_encode($content),
+
+
+'branch'  => $branch
+
+
+];
+
+
+if (!empty($sha)) { $payload['sha'] = $sha; }
+
+
+​$ch = curl_init($url);
+
+
+curl_setopt_array($ch, [
+
+
+CURLOPT_RETURNTRANSFER => true,
+
+
+CURLOPT_CUSTOMREQUEST  => 'PUT',
+
+
+CURLOPT_POSTFIELDS     => json_encode($payload),
+
+
+CURLOPT_HTTPHEADER     => [
+
+
+"Authorization: token {$token}",
+
+
+"User-Agent: PHP-AI-Agent",
+
+
+"Accept: application/vnd.github.v3+json",
+
+
+"Content-Type: application/json"
+
+
+]
+
+
+]);
+
+
+$res = curl_exec($ch);
+
+
+$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+
+curl_close($ch);
+
+
+​return $code >= 200 && $code < 300;
+
+
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background-color: #333;
-    color: white;
+
+​function callGeminiAgent($apiKey, $prompt) {
+
+
+$url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$apiKey}";
+
+
+$payload = [
+
+
+'contents' => [['parts' => [['text' => $prompt]]]],
+
+
+'generationConfig' => [
+
+
+'responseMimeType' => 'application/json',
+
+
+'temperature'      => 0.2
+
+
+]
+
+
+];
+
+
+​$ch = curl_init($url);
+
+
+curl_setopt_array($ch, [
+
+
+CURLOPT_RETURNTRANSFER => true,
+
+
+CURLOPT_POST           => true,
+
+
+CURLOPT_POSTFIELDS     => json_encode($payload),
+
+
+CURLOPT_HTTPHEADER     => ['Content-Type: application/json']
+
+
+]);
+
+
+$res = curl_exec($ch);
+
+
+$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+
+curl_close($ch);
+
+
+​if ($code !== 200) { die("Gemini API Error ({$code}): {$res}\n"); }
+
+
+​$data = json_decode($res, true);
+
+
+$rawText = $data['candidates'][0]['content']['parts'][0]['text'] ?? '';
+
+
+return json_decode($rawText, true);
+
+
 }
 
-.nav-menu ul {
-    list-style: none;
-    display: flex;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
+
+​$currentHtml     = getGitHubFile($githubToken, $repo, $branch, 'index.html');
+
+
+$currentCss      = getGitHubFile($githubToken, $repo, $branch, 'style.css');
+
+
+$currentProducts = getGitHubFile($githubToken, $repo, $branch, 'products.json');
+
+
+​$systemInstructions = <<<EOT
+
+
+You are the autonomous lead developer & UI designer for the e-commerce store "Shopynow".
+
+
+Update and improve the website files (index.html, style.css, products.json) based on the current code and these strict requirements:
+
+
+
+
+
+​SIDEBAR & RESPONSIVE NAVIGATION (CRITICAL FIX):
+
+
+
+​Fix the mobile/desktop sidebar navigation layout completely.
+
+
+​On desktop (>768px): clean horizontal top navbar with logo "Shopynow", links (الرئيسية, المنتجات, عن المتجر, تواصل معنا), and a working Language Switcher (AR / EN / FR).
+
+
+​On mobile (<=768px): sleek slide-over drawer sidebar (right-aligned for RTL Arabic, left-aligned for LTR) triggered by a hamburger button, with smooth CSS transition, dark backdrop overlay when open, close (X) button, and auto-close on link click.
+
+
+
+
+
+
+
+​FULL UI & STOREFRONT ENHANCEMENT:
+
+
+
+​Modern, clean, mobile-first e-commerce UI (CSS variables, clean typography, responsive product grid, hover cards, badges, ratings, add-to-cart drawer/counter, and quick-view or WhatsApp/checkout modal).
+
+
+
+​Dynamically load products from products.json via vanilla JS inside index.html (with fallback hardcoded products if fetch fails).
+
+
+
+​Full working multi-language toggle (Arabic RTL default, English LTR, French LTR) that actually translates UI labels, navbar, hero section, and buttons dynamically.
+
+
+
+
+
+
+
+​PRODUCTS DATA (products.json):
+
+
+
+
+​Keep existing products if valid, or ensure at least 6 attractive, realistic products with id, title_ar, title_en, title_fr, price, currency, category, image (use reliable placeholder/unsplash URLs), and badge.
+
+
+
+
+
+
+
+
+​OUTPUT FORMAT:
+
+
+
+
+​Return ONLY a valid JSON object with exact keys:
+{
+"commit_message": "short description of changes",
+"index_html": "complete valid HTML5 document",
+"style_css": "complete valid CSS3 stylesheet",
+"products_json": "complete valid JSON string of products array"
 }
 
-.nav-menu a {
-    color: white;
-    text-decoration: none;
+
+
+​Do not truncate any file. Output complete, production-ready code.
+
+
+
+
+
+
+
+
+​CURRENT index.html:
+
+
+{$currentHtml['content']}
+
+
+​CURRENT style.css:
+
+
+{$currentCss['content']}
+
+
+​CURRENT products.json:
+
+
+{$currentProducts['content']}
+
+
+EOT;
+
+
+​$result = callGeminiAgent($geminiKey, $systemInstructions);
+
+
+​if (empty($result['index_html']) || empty($result['style_css'])) {
+
+
+die("Error: Gemini returned incomplete code.\n");
+
+
 }
 
-.hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 30px;
-    height: 20px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
+
+​$commitMsg = $result['commit_message'] ?? 'AI Agent: Update UI, responsive sidebar, and storefront';
+
+
+​$okHtml = updateGitHubFile($githubToken, $repo, $branch, 'index.html', $result['index_html'], $commitMsg, $currentHtml['sha']);
+
+
+$okCss  = updateGitHubFile($githubToken, $repo, $branch, 'style.css', $result['style_css'], $commitMsg, $currentCss['sha']);
+
+
+​$okProd = true;
+
+
+if (!empty($result['products_json'])) {
+
+
+$prodStr = is_array($result['products_json']) ? json_encode($result['products_json'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $result['products_json'];
+
+
+$okProd = updateGitHubFile($githubToken, $repo, $branch, 'products.json', $prodStr, $commitMsg, $currentProducts['sha']);
+
+
 }
 
-.hamburger span {
-    width: 100%;
-    height: 3px;
-    background-color: white;
-}
 
-@media (max-width: 768px) {
-    .hamburger {
-        display: flex;
-    }
-    
-    .nav-menu {
-        display: none;
-        width: 100%;
-        position: absolute;
-        top: 60px;
-        left: 0;
-        background-color: #333;
-    }
-    
-    .nav-menu.open {
-        display: block;
-    }
-    
-    .nav-menu ul {
-        flex-direction: column;
-        align-items: center;
-    }
-}
-';
+​if ($okHtml && $okCss && $okProd) {
 
-// Execute Updates
-$updateHtml = updateGitHubFile($githubToken, $repo, $branch, 'index.html', $htmlContent, 'chore: update index.html with hamburger menu and language selector');
-$updateCss = updateGitHubFile($githubToken, $repo, $branch, 'style.css', $cssContent, 'chore: update style.css for responsive menu');
 
-if ($updateHtml && $updateCss) {
-    echo "Successfully updated index.html and style.css\n";
+echo "Success: All files updated by Gemini AI Agent ({$commitMsg}).\n";
+
+
 } else {
-    echo "Failed to update files.\n";
+
+
+echo "Warning: One or more files failed to update.\n";
+
+
 }
 
-echo "Automation finished.\n";
+
 ?>
