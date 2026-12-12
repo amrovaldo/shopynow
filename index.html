@@ -74,12 +74,17 @@
         .shop-brand { font-weight:900; font-size:1.8rem; color:#18563c; letter-spacing:-1px; }
         .shop-brand small { display:block; font-weight:500; font-size:.78rem; letter-spacing:0; color:#64766b; }
         @media(max-width:600px) { .hero { min-height:370px; background-image:linear-gradient(90deg,#f7f3e9e8 0%,#f7f3e9a8 100%),url('hero-pets.jpg'); } .shop-header { margin-top:64px; } }
+        .country-picker { position:fixed; top:12px; left:165px; z-index:999; background:white; border:1px solid #ccc; border-radius:8px; padding:10px; max-width:130px; }
+        @media(max-width:600px) { .country-picker { top:62px; left:12px; max-width:120px; padding:7px; } }
     </style>
 </head>
 <body>
 
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">☰</button>
     <select class="language-picker" id="language-picker" aria-label="Select language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh">中文</option></select>
+    <select class="country-picker" id="country-picker" aria-label="Country and currency">
+      <option value="AE">🇦🇪 UAE · AED</option><option value="SA">🇸🇦 Saudi · SAR</option><option value="QA">🇶🇦 Qatar · QAR</option><option value="KW">🇰🇼 Kuwait · KWD</option><option value="BH">🇧🇭 Bahrain · BHD</option><option value="OM">🇴🇲 Oman · OMR</option><option value="US">🇺🇸 USA · USD</option><option value="GB">🇬🇧 UK · GBP</option><option value="EU">🇪🇺 Europe · EUR</option><option value="IN">🇮🇳 India · INR</option>
+    </select>
     <div class="menu-backdrop" id="menu-backdrop"></div>
     <aside class="sidebar" id="sidebar" aria-hidden="true">
         <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">×</button>
@@ -103,7 +108,7 @@
         <div class="products-grid" id="products-grid">
             <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
         </div>
-        <p class="store-note" id="store-note">هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.</p>
+        <p class="store-note" id="store-note">هذه نسخة معاينة. الأسعار محوّلة تقديريًا وليست أسعار بيع نهائية، والشراء غير متاح حاليًا.</p>
         <footer class="footer">© Shopynow</footer>
     </main>
 
@@ -122,6 +127,25 @@
             const petLabels = {ar:['كل ما يحتاجه حيوانك الأليف 🐾','اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.','تصفح المنتجات','🐶 مستلزمات الكلاب','🐱 مستلزمات القطط','🧸 ألعاب وإكسسوارات','منتجات الحيوانات الأليفة'],en:['Everything your pet needs 🐾','Discover accessories, toys, feeding and care essentials for cats and dogs.','Explore products','🐶 Dog essentials','🐱 Cat essentials','🧸 Toys & accessories','Pet products'],fr:['Tout pour votre animal 🐾','Accessoires, jouets et articles pour chiens et chats.','Voir les produits','🐶 Pour chiens','🐱 Pour chats','🧸 Jouets et accessoires','Produits pour animaux'],es:['Todo para tu mascota 🐾','Accesorios, juguetes y artículos para perros y gatos.','Ver productos','🐶 Para perros','🐱 Para gatos','🧸 Juguetes y accesorios','Productos para mascotas'],de:['Alles für dein Haustier 🐾','Zubehör, Spielzeug und Pflege für Hunde und Katzen.','Produkte ansehen','🐶 Für Hunde','🐱 Für Katzen','🧸 Spielzeug und Zubehör','Haustierprodukte']};
             const picker = document.getElementById('language-picker');
             let productData = [];
+            // Indicative fixed preview conversion rates, NOT live exchange rates or final selling prices.
+            const markets = {AE:{currency:'AED',rate:3.67},SA:{currency:'SAR',rate:3.75},QA:{currency:'QAR',rate:3.64},KW:{currency:'KWD',rate:0.31},BH:{currency:'BHD',rate:0.38},OM:{currency:'OMR',rate:0.385},US:{currency:'USD',rate:1},GB:{currency:'GBP',rate:0.79},EU:{currency:'EUR',rate:0.92},IN:{currency:'INR',rate:85}};
+            const countryPicker = document.getElementById('country-picker');
+            const browserRegion = (navigator.language || '').split('-')[1]?.toUpperCase();
+            let country = localStorage.getItem('shopynow-country') || (markets[browserRegion] ? browserRegion : 'AE');
+            if (!markets[country]) country = 'AE';
+            countryPicker.value = country;
+            function attractivePrice(value) {
+                // Round upward to the next whole number ending in 0, 5 or 9.
+                let n = Math.max(0, Math.ceil(value));
+                while (![0,5,9].includes(n % 10)) n++;
+                return n;
+            }
+            function displayPrice(usd) {
+                const market = markets[country];
+                const amount = attractivePrice(Number(usd) * market.rate);
+                return new Intl.NumberFormat(language === 'ar' ? 'ar-AE' : 'en-US', {maximumFractionDigits:0}).format(amount) + ' ' + market.currency;
+            }
+            countryPicker.addEventListener('change', () => { country = countryPicker.value; localStorage.setItem('shopynow-country',country); renderProducts(); });
             let language = localStorage.getItem('shopynow-language') || (navigator.language || 'ar').split('-')[0];
             if (!translations[language]) language = 'ar';
             picker.value = language;
@@ -134,7 +158,7 @@
                     const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&q=80'; photo.alt = product.name; photo.loading = 'lazy'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; image.append(photo);
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
-                    const price = document.createElement('p'); price.className = 'product-price'; price.textContent = product.price + ' ' + tr('currency');
+                    const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
                     const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = tr('buy'); buy.addEventListener('click', () => alert(tr('added')));
                     info.append(name, price, buy); card.append(image, info); grid.append(card);
                 });
@@ -150,7 +174,7 @@
                 const labels = petLabels[language] || petLabels.en;
                 document.querySelector('[data-i18n="welcome"]').textContent = labels[0];
                 ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i+1]; });
-                document.getElementById('store-note').textContent = language === 'ar' ? 'هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.' : 'Preview only: sample products and prices. Checkout is not yet available.';
+                document.getElementById('store-note').textContent = language === 'ar' ? 'هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.' : 'Preview only: indicative currency conversions, not final prices. Checkout is not yet available.';
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
