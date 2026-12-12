@@ -194,14 +194,14 @@
             const picker = document.getElementById('language-picker');
             let productData = [];
             const requestedCategory = new URLSearchParams(window.location.search).get('category');
-            let category = ['dogs','cats','accessories','grooming','feeding','comfort'].includes(requestedCategory) ? requestedCategory : 'all';
+            let category = ['dogs','cats','toys','accessories','grooming','feeding','comfort'].includes(requestedCategory) ? requestedCategory : 'all';
             let searchTerm = '';
             let cart = {};
             const catalogSearch = document.getElementById('catalog-search');
             const categoryFilters = document.getElementById('category-filters');
             const cartBar = document.getElementById('cart-bar');
             const cartDetails = document.getElementById('cart-details');
-            const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',grooming:'العناية والنظافة',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',grooming:'Grooming & care',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
+            const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',grooming:'العناية والنظافة',toys:'الألعاب',accessories:'الإكسسوارات',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',grooming:'Grooming & care',toys:'Toys',accessories:'Accessories',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
             function updateCollectionView(){
                 const collection=category!=='all' && new URLSearchParams(window.location.search).has('category');
                 const t=uiText();const header=document.getElementById('collection-header');
@@ -216,7 +216,7 @@
             }
             function renderFilters() {
                 const t=uiText(); categoryFilters.replaceChildren();
-                ['all','dogs','cats','grooming'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;const url=new URL(window.location.href);if(key==='all')url.searchParams.delete('category');else url.searchParams.set('category',key);window.history.pushState({},'',url);updateCollectionView();renderFilters();renderProducts()};categoryFilters.append(b)});
+                ['all','dogs','cats','toys','accessories','grooming'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;const url=new URL(window.location.href);if(key==='all')url.searchParams.delete('category');else url.searchParams.set('category',key);window.history.pushState({},'',url);updateCollectionView();renderFilters();renderProducts()};categoryFilters.append(b)});
                 catalogSearch.placeholder=t.search;
             }
             function renderCart(){
@@ -256,7 +256,7 @@
             function renderProducts() {
                 const grid = document.getElementById('products-grid');
                 grid.replaceChildren();
-                const visible=productData.filter(product=>(category==='all'||(category==='dogs'||category==='cats' ? (product.petTypes||[]).includes(category) : product.category===category))&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
+                const visible=productData.filter(product=>(category==='all'||(category==='dogs'||category==='cats' ? (product.petTypes||[]).includes(category) : (category==='accessories' ? ['accessories','toys'].includes(product.category) : product.category===category)))&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
                 visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
@@ -265,7 +265,7 @@
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
                     const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = uiText().add; buy.addEventListener('click', () => { cart[product.id]=(cart[product.id]||0)+1;renderCart(); });
-                    info.append(name, price, buy); card.append(image, info); grid.append(card);
+                    if(product.preview){const note=document.createElement('small');note.textContent=language==='ar'?'منتج مقترح · صورة وسعر توضيحيان':'Concept listing · indicative price';note.style.color='#6b756d';info.append(name,note,price,buy);}else{info.append(name,price,buy);} card.append(image, info); grid.append(card);
                 });
                 renderCart();
             }
