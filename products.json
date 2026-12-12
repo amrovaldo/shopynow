@@ -11,7 +11,7 @@
       "de": "Verstellbares Hundehalsband"
     },
     "image": "dog-collar.jpg",
-    "category": "dogs"
+    "category": "accessories"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@
       "de": "Futternapf für Haustiere"
     },
     "image": "pet-food-bowl.jpg",
-    "category": "all"
+    "category": "feeding"
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
       "de": "Gemütliches Haustierbett"
     },
     "image": "pet-bed.jpg",
-    "category": "all"
+    "category": "comfort"
   },
   {
     "id": 4,
@@ -81,7 +81,7 @@
       "de": "Tierfutterpackung"
     },
     "image": "pet-food-pack.jpg",
-    "category": "all"
+    "category": "feeding"
   },
   {
     "id": 7,
