@@ -6,11 +6,12 @@
     "emoji": "🎾",
     "translations": {
       "en": "Adjustable pet collar",
-      "fr": "Balle pour chien",
-      "es": "Pelota para perro",
-      "de": "Hundeball"
+      "fr": "Collier réglable pour chien",
+      "es": "Collar ajustable para perro",
+      "de": "Verstellbares Hundehalsband"
     },
-    "image": "dog-collar.jpg"
+    "image": "dog-collar.jpg",
+    "category": "dogs"
   },
   {
     "id": 2,
@@ -21,9 +22,10 @@
       "en": "Pet food bowl",
       "fr": "Gamelle pour animaux",
       "es": "Comedero para mascotas",
-      "de": "Futternapf"
+      "de": "Futternapf für Haustiere"
     },
-    "image": "pet-food-bowl.jpg"
+    "image": "pet-food-bowl.jpg",
+    "category": "all"
   },
   {
     "id": 3,
@@ -32,11 +34,12 @@
     "emoji": "🐕",
     "translations": {
       "en": "Cozy pet bed",
-      "fr": "Collier réglable",
-      "es": "Collar ajustable",
-      "de": "Verstellbares Halsband"
+      "fr": "Lit douillet pour animaux",
+      "es": "Cama cómoda para mascotas",
+      "de": "Gemütliches Haustierbett"
     },
-    "image": "pet-bed.jpg"
+    "image": "pet-bed.jpg",
+    "category": "all"
   },
   {
     "id": 4,
@@ -45,11 +48,12 @@
     "emoji": "🐈",
     "translations": {
       "en": "Dog rope toy",
-      "fr": "Jouet plume pour chat",
-      "es": "Juguete de plumas para gatos",
-      "de": "Katzenangel"
+      "fr": "Jouet corde pour chien",
+      "es": "Juguete de cuerda para perros",
+      "de": "Hundeseilspielzeug"
     },
-    "image": "rope-toy.jpg"
+    "image": "rope-toy.jpg",
+    "category": "dogs"
   },
   {
     "id": 5,
@@ -58,11 +62,12 @@
     "emoji": "🪮",
     "translations": {
       "en": "Cat tree and scratching post",
-      "fr": "Brosse de toilettage",
-      "es": "Cepillo para mascotas",
-      "de": "Fellbürste"
+      "fr": "Arbre à chat et griffoir",
+      "es": "Árbol rascador para gatos",
+      "de": "Kratzbaum für Katzen"
     },
-    "image": "cat-tree.jpg"
+    "image": "cat-tree.jpg",
+    "category": "cats"
   },
   {
     "id": 6,
@@ -71,10 +76,11 @@
     "emoji": "🛏️",
     "translations": {
       "en": "Pet food pack",
-      "fr": "Lit confortable pour animaux",
-      "es": "Cama cómoda para mascotas",
-      "de": "Gemütliches Haustierbett"
+      "fr": "Paquet de nourriture pour animaux",
+      "es": "Paquete de comida para mascotas",
+      "de": "Tierfutterpackung"
     },
-    "image": "pet-food-pack.jpg"
+    "image": "pet-food-pack.jpg",
+    "category": "all"
   }
 ]
