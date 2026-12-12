@@ -88,19 +88,22 @@
         .cart-details p{padding:6px 0}
         .cart-details button{border:1px solid #b9c9be;background:#fff;border-radius:6px;padding:3px 9px;margin-inline-start:10px;cursor:pointer}
         .cart-bar[hidden],.cart-details[hidden]{display:none}
+.sidebar-settings{display:grid;gap:10px;margin-bottom:22px}.sidebar-settings label{color:white;font-size:14px}.sidebar-settings select{position:static!important;max-width:100%!important;width:100%;padding:12px!important}.shop-header{padding:0 20px!important}@media(max-width:600px){.shop-header{margin-top:75px!important}}
     </style>
 </head>
 <body>
 
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">☰</button>
-    <select class="language-picker" id="language-picker" aria-label="Select language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh">中文</option></select>
-    <select class="country-picker" id="country-picker" aria-label="Country and currency">
-      <option value="AE">🇦🇪 UAE · AED</option><option value="SA">🇸🇦 Saudi · SAR</option><option value="QA">🇶🇦 Qatar · QAR</option><option value="KW">🇰🇼 Kuwait · KWD</option><option value="BH">🇧🇭 Bahrain · BHD</option><option value="OM">🇴🇲 Oman · OMR</option><option value="US">🇺🇸 USA · USD</option><option value="GB">🇬🇧 UK · GBP</option><option value="EU">🇪🇺 Europe · EUR</option><option value="IN">🇮🇳 India · INR</option>
-    </select>
     <div class="menu-backdrop" id="menu-backdrop"></div>
     <aside class="sidebar" id="sidebar" aria-hidden="true">
         <button class="menu-close" id="menu-close" type="button" aria-label="إغلاق القائمة">×</button>
         <h2>Shopynow</h2>
+        <div class="sidebar-settings"><label for="language-picker">🌐 Language / اللغة</label>
+    <select class="language-picker" id="language-picker" aria-label="Select language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh">中文</option></select>
+    <select class="country-picker" id="country-picker" aria-label="Country and currency">
+      <option value="AE">🇦🇪 UAE · AED</option><option value="SA">🇸🇦 Saudi · SAR</option><option value="QA">🇶🇦 Qatar · QAR</option><option value="KW">🇰🇼 Kuwait · KWD</option><option value="BH">🇧🇭 Bahrain · BHD</option><option value="OM">🇴🇲 Oman · OMR</option><option value="US">🇺🇸 USA · USD</option><option value="GB">🇬🇧 UK · GBP</option><option value="EU">🇪🇺 Europe · EUR</option><option value="IN">🇮🇳 India · INR</option>
+    </select>
+<label for="country-picker">💱 Country / العملة</label></div>
         <nav>
             <ul>
                 <li><a href="#" data-i18n="home">الرئيسية</a></li>
