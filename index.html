@@ -32,6 +32,24 @@
         .product-price { font-size: 1.1rem; color: #007bff; font-weight: bold; margin-bottom: 15px; }
         .buy-btn { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
         .buy-btn:hover { background-color: #218838; }
+
+        /* Refreshed storefront */
+        body { background:#f5f7fc; color:#17243b; }
+        .main-content { max-width:1200px; margin:auto; padding:32px 24px 70px; }
+        .hero { background:linear-gradient(115deg,#193575,#4268e9); border-radius:24px; padding:55px 7%; color:white; margin:35px 0 24px; }
+        .hero h1 { color:white; font-size:clamp(2rem,4vw,3.5rem); margin:0 0 14px; }
+        .hero p { line-height:1.8; font-size:1.1rem; max-width:550px; margin-bottom:26px; }
+        .hero a { display:inline-block; padding:13px 24px; border-radius:12px; background:white; color:#2749b7; text-decoration:none; font-weight:800; }
+        .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:45px; }
+        .feature { padding:20px; border:1px solid #e5eaf2; border-radius:14px; background:white; font-weight:650; text-align:center; }
+        .section-title { font-size:1.7rem; margin:0 0 20px; }
+        .product-card { border-color:#e4eaf4; border-radius:18px; box-shadow:0 5px 20px #17243b08; }
+        .product-image { background:linear-gradient(135deg,#edf2ff,#e7edf5); height:210px; }
+        .product-info { padding:20px; }
+        .buy-btn { background:#355ce6; border-radius:10px; padding:13px; }
+        .buy-btn:hover { background:#2546bb; }
+        .footer { text-align:center; margin-top:60px; padding:25px; border-top:1px solid #dce3ef; color:#718096; }
+        @media(max-width:600px) { .main-content { padding:70px 14px 40px; } .hero { padding:35px 22px; margin:8px 0 18px; } .features { grid-template-columns:1fr; gap:9px; margin-bottom:30px; } .feature { padding:13px; } .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .product-image { height:140px; } .product-info { padding:12px; } .product-title { font-size:1rem; } }
     </style>
 </head>
 <body>
@@ -53,13 +71,14 @@
     </aside>
 
     <main class="main-content">
-        <header>
-            <h1 data-i18n="welcome">مرحباً بكم في متجرنا</h1>
-        </header>
+        <section class="hero"><h1 data-i18n="welcome">مرحباً بكم في متجرنا</h1><p id="hero-subtitle">اكتشف اختيارات مميزة وتسوق بسهولة من مكان واحد.</p><a href="#products" id="hero-cta">تصفح المنتجات</a></section>
+        <div class="features"><div class="feature" id="feature-one">✨ اختيارات متنوعة</div><div class="feature" id="feature-two">📱 تجربة مريحة على الموبايل</div><div class="feature" id="feature-three">🌍 تسوق بلغتك</div></div>
+        <h2 class="section-title" id="products-heading">منتجاتنا</h2>
 
         <div class="products-grid" id="products-grid">
             <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
         </div>
+        <footer class="footer">© Shopynow</footer>
     </main>
 
     <script>
