@@ -190,5 +190,186 @@
       "dogs",
       "cats"
     ]
+  },
+  {
+    "id": 13,
+    "name": "كرة متحولة إلى طبق طائر للكلاب",
+    "price": 19,
+    "emoji": "🥏",
+    "translations": {
+      "en": "Transforming flying saucer dog ball"
+    },
+    "category": "toys",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 14,
+    "name": "كرة ذكية متحركة للقطط",
+    "price": 15,
+    "emoji": "🔴",
+    "translations": {
+      "en": "Automatic rolling cat ball"
+    },
+    "category": "toys",
+    "petTypes": [
+      "cats"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 15,
+    "name": "لعبة سمكة متحركة للقطط",
+    "price": 12,
+    "emoji": "🐟",
+    "translations": {
+      "en": "Flopping fish cat toy"
+    },
+    "category": "toys",
+    "petTypes": [
+      "cats"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 16,
+    "name": "عصا ريش تفاعلية للقطط",
+    "price": 12,
+    "emoji": "🪶",
+    "translations": {
+      "en": "Interactive feather teaser wand"
+    },
+    "category": "toys",
+    "petTypes": [
+      "cats"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 17,
+    "name": "لعبة إطلاق الكرات للكلاب",
+    "price": 39,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Automatic dog ball launcher"
+    },
+    "category": "toys",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 18,
+    "name": "بساط شم وبحث عن المكافآت",
+    "price": 18,
+    "emoji": "🧩",
+    "translations": {
+      "en": "Snuffle mat enrichment toy"
+    },
+    "category": "toys",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 19,
+    "name": "لعبة ألغاز ومكافآت للحيوانات",
+    "price": 22,
+    "emoji": "🧠",
+    "translations": {
+      "en": "Interactive treat puzzle toy"
+    },
+    "category": "toys",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 20,
+    "name": "مجموعة ألعاب حبال للقطط",
+    "price": 14,
+    "emoji": "🧶",
+    "translations": {
+      "en": "Cat rope toy set"
+    },
+    "category": "toys",
+    "petTypes": [
+      "cats"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 21,
+    "name": "حزام مشي عاكس للكلاب",
+    "price": 23,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Reflective dog walking harness"
+    },
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 22,
+    "name": "حقيبة ماء محمولة للحيوانات",
+    "price": 17,
+    "emoji": "💧",
+    "translations": {
+      "en": "Portable pet water bottle"
+    },
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 23,
+    "name": "غطاء حماية مقعد السيارة للكلاب",
+    "price": 32,
+    "emoji": "🚙",
+    "translations": {
+      "en": "Dog car seat protector"
+    },
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
+  },
+  {
+    "id": 24,
+    "name": "طوق مضيء للكلاب",
+    "price": 16,
+    "emoji": "✨",
+    "translations": {
+      "en": "LED light-up dog collar"
+    },
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "image": "",
+    "preview": true
   }
 ]
