@@ -76,6 +76,18 @@
         @media(max-width:600px) { .hero { min-height:370px; background-image:linear-gradient(90deg,#f7f3e9e8 0%,#f7f3e9a8 100%),url('hero-pets.jpg'); } .shop-header { margin-top:64px; } }
         .country-picker { position:fixed; top:12px; left:165px; z-index:999; background:white; border:1px solid #ccc; border-radius:8px; padding:10px; max-width:130px; }
         @media(max-width:600px) { .country-picker { top:62px; left:12px; max-width:120px; padding:7px; } }
+        .catalog-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 22px}
+        .catalog-search{flex:1;min-width:180px;border:1px solid #cbd7ce;border-radius:9px;padding:13px 15px;font:inherit;background:white}
+        .category-filters{display:flex;gap:7px;flex-wrap:wrap}
+        .category-filter{border:1px solid #cad8ce;background:white;color:#285441;padding:10px 14px;border-radius:24px;cursor:pointer;font:inherit}
+        .category-filter.active{background:#285441;color:white;border-color:#285441}
+        .catalog-empty{grid-column:1/-1;padding:28px;text-align:center;color:#63766b}
+        .cart-bar{position:sticky;bottom:12px;z-index:10;margin:20px auto 0;background:#214b38;color:white;padding:13px 18px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 25px #0002}
+        .cart-bar button{background:#fff;color:#214b38;border:0;padding:9px 12px;border-radius:7px;cursor:pointer;font:inherit}
+        .cart-details{padding:12px 18px;background:white;border:1px solid #dce5df;border-radius:9px;margin-top:8px}
+        .cart-details p{padding:6px 0}
+        .cart-details button{border:1px solid #b9c9be;background:#fff;border-radius:6px;padding:3px 9px;margin-inline-start:10px;cursor:pointer}
+        .cart-bar[hidden],.cart-details[hidden]{display:none}
     </style>
 </head>
 <body>
@@ -105,9 +117,12 @@
         <div class="features"><div class="feature" id="feature-one">🐶 مستلزمات الكلاب</div><div class="feature" id="feature-two">🐱 مستلزمات القطط</div><div class="feature" id="feature-three">🧸 ألعاب وإكسسوارات</div></div>
         <h2 class="section-title" id="products">منتجاتنا</h2>
 
+        <div class="catalog-tools"><input class="catalog-search" id="catalog-search" type="search" placeholder="ابحث عن منتج..." aria-label="Search products"><div class="category-filters" id="category-filters"></div></div>
         <div class="products-grid" id="products-grid">
             <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
         </div>
+        <div class="cart-bar" id="cart-bar" hidden><span id="cart-summary"></span><button id="cart-toggle" type="button">عرض السلة</button></div>
+        <div class="cart-details" id="cart-details" hidden></div>
         <p class="store-note" id="store-note">هذه نسخة معاينة. الأسعار محوّلة تقديريًا وليست أسعار بيع نهائية، والشراء غير متاح حاليًا.</p>
         <footer class="footer">© Shopynow</footer>
     </main>
@@ -127,6 +142,30 @@
             const petLabels = {ar:['كل ما يحتاجه حيوانك الأليف 🐾','اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.','تصفح المنتجات','🐶 مستلزمات الكلاب','🐱 مستلزمات القطط','🧸 ألعاب وإكسسوارات','منتجات الحيوانات الأليفة'],en:['Everything your pet needs 🐾','Discover accessories, toys, feeding and care essentials for cats and dogs.','Explore products','🐶 Dog essentials','🐱 Cat essentials','🧸 Toys & accessories','Pet products'],fr:['Tout pour votre animal 🐾','Accessoires, jouets et articles pour chiens et chats.','Voir les produits','🐶 Pour chiens','🐱 Pour chats','🧸 Jouets et accessoires','Produits pour animaux'],es:['Todo para tu mascota 🐾','Accesorios, juguetes y artículos para perros y gatos.','Ver productos','🐶 Para perros','🐱 Para gatos','🧸 Juguetes y accesorios','Productos para mascotas'],de:['Alles für dein Haustier 🐾','Zubehör, Spielzeug und Pflege für Hunde und Katzen.','Produkte ansehen','🐶 Für Hunde','🐱 Für Katzen','🧸 Spielzeug und Zubehör','Haustierprodukte']};
             const picker = document.getElementById('language-picker');
             let productData = [];
+            let category = 'all';
+            let searchTerm = '';
+            let cart = {};
+            const catalogSearch = document.getElementById('catalog-search');
+            const categoryFilters = document.getElementById('category-filters');
+            const cartBar = document.getElementById('cart-bar');
+            const cartDetails = document.getElementById('cart-details');
+            const uiText = () => language === 'ar' ? {all:'الكل',dogs:'الكلاب',cats:'القطط',search:'ابحث عن منتج...',add:'أضف للسلة',empty:'لا توجد منتجات مطابقة',cart:'السلة',view:'عرض السلة',hide:'إخفاء السلة',remove:'حذف',preview:'السلة للمعاينة فقط — الدفع غير متاح'} : {all:'All',dogs:'Dogs',cats:'Cats',search:'Search products...',add:'Add to cart',empty:'No matching products',cart:'Cart',view:'View cart',hide:'Hide cart',remove:'Remove',preview:'Preview cart only — checkout unavailable'};
+            function renderFilters() {
+                const t=uiText(); categoryFilters.replaceChildren();
+                ['all','dogs','cats'].forEach(key=>{const b=document.createElement('button');b.type='button';b.className='category-filter'+(category===key?' active':'');b.textContent=t[key];b.setAttribute('aria-pressed',String(category===key));b.onclick=()=>{category=key;renderFilters();renderProducts()};categoryFilters.append(b)});
+                catalogSearch.placeholder=t.search;
+            }
+            function renderCart(){
+                const items=productData.filter(p=>cart[p.id]>0);const count=items.reduce((n,p)=>n+cart[p.id],0);
+                cartBar.hidden=!count; if(!count){cartDetails.hidden=true;return;}
+                const t=uiText();document.getElementById('cart-summary').textContent=t.cart+' ('+count+') · '+displayPrice(items.reduce((n,p)=>n+p.price*cart[p.id],0));
+                document.getElementById('cart-toggle').textContent=cartDetails.hidden?t.view:t.hide;
+                cartDetails.replaceChildren();
+                items.forEach(p=>{const line=document.createElement('p');line.textContent=((p.translations||{})[language]||p.name)+' × '+cart[p.id]+' — '+displayPrice(p.price*cart[p.id]);const b=document.createElement('button');b.textContent=t.remove;b.onclick=()=>{delete cart[p.id];renderCart()};line.append(b);cartDetails.append(line)});
+                const note=document.createElement('p');note.textContent=t.preview;cartDetails.append(note);
+            }
+            document.getElementById('cart-toggle').onclick=()=>{cartDetails.hidden=!cartDetails.hidden;renderCart()};
+            catalogSearch.addEventListener('input',()=>{searchTerm=catalogSearch.value.trim().toLocaleLowerCase();renderProducts()});
             // Indicative fixed preview conversion rates, NOT live exchange rates or final selling prices.
             const markets = {AE:{currency:'AED',rate:3.67},SA:{currency:'SAR',rate:3.75},QA:{currency:'QAR',rate:3.64},KW:{currency:'KWD',rate:0.31},BH:{currency:'BHD',rate:0.38},OM:{currency:'OMR',rate:0.385},US:{currency:'USD',rate:1},GB:{currency:'GBP',rate:0.79},EU:{currency:'EUR',rate:0.92},IN:{currency:'INR',rate:85}};
             const countryPicker = document.getElementById('country-picker');
@@ -153,15 +192,18 @@
             function renderProducts() {
                 const grid = document.getElementById('products-grid');
                 grid.replaceChildren();
-                productData.forEach(product => {
+                const visible=productData.filter(product=>(category==='all'||product.category===category||product.category==='all')&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
+                if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
+                visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
                     const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&q=80'; photo.alt = product.name; photo.loading = 'lazy'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; image.append(photo);
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
-                    const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = tr('buy'); buy.addEventListener('click', () => alert(tr('added')));
+                    const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = uiText().add; buy.addEventListener('click', () => { cart[product.id]=(cart[product.id]||0)+1;renderCart(); });
                     info.append(name, price, buy); card.append(image, info); grid.append(card);
                 });
+                renderCart();
             }
             function applyLanguage() {
                 document.documentElement.lang = language;
@@ -175,6 +217,7 @@
                 document.querySelector('[data-i18n="welcome"]').textContent = labels[0];
                 ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i+1]; });
                 document.getElementById('store-note').textContent = language === 'ar' ? 'هذه نسخة معاينة. المنتجات والأسعار تجريبية، والشراء الفعلي غير متاح حاليًا.' : 'Preview only: indicative currency conversions, not final prices. Checkout is not yet available.';
+                renderFilters();
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
