@@ -92,7 +92,7 @@
       "en": "Gentle pet shampoo"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-shampoo.jpg"
   },
   {
     "id": 8,
@@ -103,7 +103,7 @@
       "en": "Deshedding pet comb"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-comb.jpg"
   },
   {
     "id": 9,
@@ -114,7 +114,7 @@
       "en": "Pet drying towel"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-towel.jpg"
   },
   {
     "id": 10,
@@ -125,7 +125,7 @@
       "en": "Pet grooming brush"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-brush.jpg"
   },
   {
     "id": 11,
@@ -136,7 +136,7 @@
       "en": "Pet nail clipper"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-clippers.jpg"
   },
   {
     "id": 12,
@@ -147,6 +147,6 @@
       "en": "Pet grooming glove"
     },
     "category": "grooming",
-    "image": ""
+    "image": "grooming-glove.jpg"
   }
 ]
