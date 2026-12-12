@@ -73,7 +73,7 @@
     <main class="main-content">
         <section class="hero"><h1 data-i18n="welcome">مرحباً بكم في متجرنا</h1><p id="hero-subtitle">اكتشف اختيارات مميزة وتسوق بسهولة من مكان واحد.</p><a href="#products" id="hero-cta">تصفح المنتجات</a></section>
         <div class="features"><div class="feature" id="feature-one">✨ اختيارات متنوعة</div><div class="feature" id="feature-two">📱 تجربة مريحة على الموبايل</div><div class="feature" id="feature-three">🌍 تسوق بلغتك</div></div>
-        <h2 class="section-title" id="products-heading">منتجاتنا</h2>
+        <h2 class="section-title" id="products">منتجاتنا</h2>
 
         <div class="products-grid" id="products-grid">
             <!-- سيتم جلب المنتجات هنا بواسطة JavaScript -->
@@ -119,6 +119,9 @@
                 document.title = 'Shopynow - ' + tr('home');
                 toggle.setAttribute('aria-label', tr('open'));
                 document.getElementById('menu-close').setAttribute('aria-label', tr('close'));
+                const homeExtras = {ar:['اكتشف اختيارات مميزة وتسوق بسهولة من مكان واحد.','تصفح المنتجات','✨ اختيارات متنوعة','📱 تجربة مريحة على الموبايل','🌍 تسوق بلغتك','منتجاتنا'],en:['Discover great finds and shop easily in one place.','Shop products','✨ Great variety','📱 Mobile-friendly shopping','🌍 Shop in your language','Our products'],fr:['Découvrez notre sélection et achetez facilement.','Voir les produits','✨ Choix variés','📱 Facile sur mobile','🌍 Achetez dans votre langue','Nos produits'],es:['Descubre nuestra selección y compra fácilmente.','Ver productos','✨ Gran variedad','📱 Fácil en el móvil','🌍 Compra en tu idioma','Nuestros productos'],de:['Entdecke unsere Auswahl und kaufe bequem ein.','Produkte ansehen','✨ Große Auswahl','📱 Einfach auf dem Handy','🌍 Shoppen in deiner Sprache','Unsere Produkte']};
+                const labels = homeExtras[language] || homeExtras.en;
+                ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i]; });
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
