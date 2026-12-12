@@ -1,7 +1,6 @@
 name: Run Automation
 
 on:
-
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
@@ -15,12 +14,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Configure Git
-        run: |
-          git config --global user.name "git"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
       - name: Run PHP script
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GENIMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
         run: php automation.php
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-update website content via automation" || echo "No changes to commit"
+          git push
