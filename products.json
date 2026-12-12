@@ -218,7 +218,7 @@
     "petTypes": [
       "cats"
     ],
-    "image": "",
+    "image": "toy-smart-moving-ball.jpg",
     "preview": true
   },
   {
@@ -233,7 +233,7 @@
     "petTypes": [
       "cats"
     ],
-    "image": "",
+    "image": "toy-flopping-fish.jpg",
     "preview": true
   },
   {
@@ -248,7 +248,7 @@
     "petTypes": [
       "cats"
     ],
-    "image": "",
+    "image": "toy-feather-wand.jpg",
     "preview": true
   },
   {
@@ -263,7 +263,7 @@
     "petTypes": [
       "dogs"
     ],
-    "image": "",
+    "image": "toy-ball-launcher.jpg",
     "preview": true
   },
   {
@@ -278,7 +278,7 @@
     "petTypes": [
       "dogs"
     ],
-    "image": "",
+    "image": "toy-snuffle-mat.jpg",
     "preview": true
   },
   {
@@ -294,7 +294,7 @@
       "dogs",
       "cats"
     ],
-    "image": "",
+    "image": "toy-interactive-puzzle.jpg",
     "preview": true
   },
   {
@@ -369,7 +369,294 @@
     "petTypes": [
       "dogs"
     ],
-    "image": "",
+    "image": "collar-led.jpg",
+    "preview": true
+  },
+  {
+    "id": 25,
+    "name": "طوق جلد بني فاخر",
+    "price": 29,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Premium brown leather dog collar"
+    },
+    "image": "collar-premium-leather.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 26,
+    "name": "طوق جلد أسود كلاسيكي",
+    "price": 27,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Classic black leather collar"
+    },
+    "image": "collar-classic-leather.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 27,
+    "name": "طوق جلد مجدول",
+    "price": 32,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Braided leather collar"
+    },
+    "image": "collar-braided-leather.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 28,
+    "name": "طوق عسكري K9",
+    "price": 24,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Tactical K9 dog collar"
+    },
+    "image": "collar-tactical-k9.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 29,
+    "name": "طوق مغامرات خارجي",
+    "price": 23,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Outdoor adventure collar"
+    },
+    "image": "collar-outdoor-adventure.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 30,
+    "name": "طوق كريستال فاخر",
+    "price": 30,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Luxury crystal collar"
+    },
+    "image": "collar-luxury-crystal.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 31,
+    "name": "طوق بربطة أنيقة",
+    "price": 22,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Bow tie collar"
+    },
+    "image": "collar-bow-tie.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 32,
+    "name": "طوق عاكس للضوء",
+    "price": 19,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Reflective safety collar"
+    },
+    "image": "collar-reflective.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 33,
+    "name": "طوق مرصع فاخر",
+    "price": 33,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Luxury studded collar"
+    },
+    "image": "collar-luxury-studded.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 34,
+    "name": "طوق جلد مبطن",
+    "price": 31,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Padded leather collar"
+    },
+    "image": "collar-padded-leather.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 35,
+    "name": "حبل مشي جلدي",
+    "price": 38,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Leather harness and leash set"
+    },
+    "image": "set-leather-harness-leash.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 36,
+    "name": "حبل مشي رياضي أحمر",
+    "price": 19,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Red rope leash"
+    },
+    "image": "leash-red-rope.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 37,
+    "name": "حبل مشي مرن",
+    "price": 22,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Bungee leash"
+    },
+    "image": "leash-bungee-black.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 38,
+    "name": "حبل مشي متعدد الاستخدام",
+    "price": 25,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Multifunction leash"
+    },
+    "image": "leash-multifunction-green.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 39,
+    "name": "حبل قابل للسحب",
+    "price": 27,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Retractable leash"
+    },
+    "image": "leash-retractable-silver.jpg",
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 40,
+    "name": "لعبة حبل شد للكلاب",
+    "price": 15,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Dog tug rope toy"
+    },
+    "image": "toy-tug-rope.jpg",
+    "category": "toys",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 41,
+    "name": "لعبة قماش تصدر صوتًا",
+    "price": 14,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Squeaky plush dog toy"
+    },
+    "image": "toy-squeaky-plush.jpg",
+    "category": "toys",
+    "petTypes": [
+      "dogs"
+    ],
+    "preview": true
+  },
+  {
+    "id": 42,
+    "name": "كرة توزيع المكافآت",
+    "price": 18,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Treat dispensing ball"
+    },
+    "image": "toy-treat-ball.jpg",
+    "category": "toys",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ],
+    "preview": true
+  },
+  {
+    "id": 43,
+    "name": "نفق رشاقة للحيوانات",
+    "price": 34,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Pet agility tunnel"
+    },
+    "image": "toy-agility-tunnel.jpg",
+    "category": "toys",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ],
     "preview": true
   }
 ]
