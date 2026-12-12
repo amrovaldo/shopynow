@@ -195,7 +195,7 @@
             function renderProducts() {
                 const grid = document.getElementById('products-grid');
                 grid.replaceChildren();
-                const visible=productData.filter(product=>(category==='all'||product.category===category||product.category==='all')&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
+                const visible=productData.filter(product=>(category==='all'||product.category===category )&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
                 visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
