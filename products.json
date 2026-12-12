@@ -11,7 +11,10 @@
       "de": "Verstellbares Hundehalsband"
     },
     "image": "dog-collar.jpg",
-    "category": "accessories"
+    "category": "accessories",
+    "petTypes": [
+      "dogs"
+    ]
   },
   {
     "id": 2,
@@ -25,7 +28,11 @@
       "de": "Futternapf für Haustiere"
     },
     "image": "pet-food-bowl.jpg",
-    "category": "feeding"
+    "category": "feeding",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 3,
@@ -39,7 +46,11 @@
       "de": "Gemütliches Haustierbett"
     },
     "image": "pet-bed.jpg",
-    "category": "comfort"
+    "category": "comfort",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 4,
@@ -53,7 +64,10 @@
       "de": "Hundeseilspielzeug"
     },
     "image": "rope-toy.jpg",
-    "category": "dogs"
+    "category": "dogs",
+    "petTypes": [
+      "dogs"
+    ]
   },
   {
     "id": 5,
@@ -67,7 +81,10 @@
       "de": "Kratzbaum für Katzen"
     },
     "image": "cat-tree.jpg",
-    "category": "cats"
+    "category": "cats",
+    "petTypes": [
+      "cats"
+    ]
   },
   {
     "id": 6,
@@ -81,7 +98,8 @@
       "de": "Tierfutterpackung"
     },
     "image": "pet-food-pack.jpg",
-    "category": "feeding"
+    "category": "feeding",
+    "petTypes": []
   },
   {
     "id": 7,
@@ -92,7 +110,11 @@
       "en": "Gentle pet shampoo"
     },
     "category": "grooming",
-    "image": "grooming-shampoo.jpg"
+    "image": "grooming-shampoo.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 8,
@@ -103,7 +125,11 @@
       "en": "Deshedding pet comb"
     },
     "category": "grooming",
-    "image": "grooming-comb.jpg"
+    "image": "grooming-comb.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 9,
@@ -114,7 +140,11 @@
       "en": "Pet drying towel"
     },
     "category": "grooming",
-    "image": "grooming-towel.jpg"
+    "image": "grooming-towel.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 10,
@@ -125,7 +155,11 @@
       "en": "Pet grooming brush"
     },
     "category": "grooming",
-    "image": "grooming-brush.jpg"
+    "image": "grooming-brush.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 11,
@@ -136,7 +170,11 @@
       "en": "Pet nail clipper"
     },
     "category": "grooming",
-    "image": "grooming-clippers.jpg"
+    "image": "grooming-clippers.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   },
   {
     "id": 12,
@@ -147,6 +185,10 @@
       "en": "Pet grooming glove"
     },
     "category": "grooming",
-    "image": "grooming-glove.jpg"
+    "image": "grooming-glove.jpg",
+    "petTypes": [
+      "dogs",
+      "cats"
+    ]
   }
 ]
