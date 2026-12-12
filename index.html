@@ -44,7 +44,7 @@
         .feature { padding:20px; border:1px solid #e5eaf2; border-radius:14px; background:white; font-weight:650; text-align:center; }
         .section-title { font-size:1.7rem; margin:0 0 20px; }
         .product-card { border-color:#e4eaf4; border-radius:18px; box-shadow:0 5px 20px #17243b08; }
-        .product-image { background:linear-gradient(135deg,#edf2ff,#e7edf5); height:210px; }
+        .product-image { background:linear-gradient(135deg,#fff2df,#e7f6ef); height:210px; font-size:4.5rem; }
         .product-info { padding:20px; }
         .buy-btn { background:#355ce6; border-radius:10px; padding:13px; }
         .buy-btn:hover { background:#2546bb; }
@@ -71,8 +71,8 @@
     </aside>
 
     <main class="main-content">
-        <section class="hero"><h1 data-i18n="welcome">مرحباً بكم في متجرنا</h1><p id="hero-subtitle">اكتشف اختيارات مميزة وتسوق بسهولة من مكان واحد.</p><a href="#products" id="hero-cta">تصفح المنتجات</a></section>
-        <div class="features"><div class="feature" id="feature-one">✨ اختيارات متنوعة</div><div class="feature" id="feature-two">📱 تجربة مريحة على الموبايل</div><div class="feature" id="feature-three">🌍 تسوق بلغتك</div></div>
+        <section class="hero"><h1 data-i18n="welcome">كل ما يحتاجه حيوانك الأليف 🐾</h1><p id="hero-subtitle">اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.</p><a href="#products" id="hero-cta">تصفح المنتجات</a></section>
+        <div class="features"><div class="feature" id="feature-one">🐶 مستلزمات الكلاب</div><div class="feature" id="feature-two">🐱 مستلزمات القطط</div><div class="feature" id="feature-three">🧸 ألعاب وإكسسوارات</div></div>
         <h2 class="section-title" id="products">منتجاتنا</h2>
 
         <div class="products-grid" id="products-grid">
@@ -93,6 +93,7 @@
             sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
             document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
             const translations = {"ar":{"home":"الرئيسية","products":"المنتجات","about":"عن المتجر","contact":"تواصل معنا","welcome":"مرحباً بكم في متجرنا","image":"صورة المنتج","currency":"دولار","buy":"شراء","added":"تمت الإضافة للسلة","open":"فتح القائمة","close":"إغلاق القائمة"},"en":{"home":"Home","products":"Products","about":"About us","contact":"Contact us","welcome":"Welcome to our store","image":"Product image","currency":"USD","buy":"Buy","added":"Added to cart","open":"Open menu","close":"Close menu"},"fr":{"home":"Accueil","products":"Produits","about":"À propos","contact":"Contact","welcome":"Bienvenue dans notre boutique","image":"Image du produit","currency":"USD","buy":"Acheter","added":"Ajouté au panier","open":"Ouvrir le menu","close":"Fermer le menu"},"es":{"home":"Inicio","products":"Productos","about":"Nosotros","contact":"Contacto","welcome":"Bienvenido a nuestra tienda","image":"Imagen del producto","currency":"USD","buy":"Comprar","added":"Añadido al carrito","open":"Abrir menú","close":"Cerrar menú"},"de":{"home":"Startseite","products":"Produkte","about":"Über uns","contact":"Kontakt","welcome":"Willkommen in unserem Shop","image":"Produktbild","currency":"USD","buy":"Kaufen","added":"Zum Warenkorb hinzugefügt","open":"Menü öffnen","close":"Menü schließen"},"pt":{"home":"Início","products":"Produtos","about":"Sobre nós","contact":"Contato","welcome":"Bem-vindo à nossa loja","image":"Imagem do produto","currency":"USD","buy":"Comprar","added":"Adicionado ao carrinho","open":"Abrir menu","close":"Fechar menu"},"it":{"home":"Home","products":"Prodotti","about":"Chi siamo","contact":"Contatti","welcome":"Benvenuto nel nostro negozio","image":"Immagine prodotto","currency":"USD","buy":"Acquista","added":"Aggiunto al carrello","open":"Apri menu","close":"Chiudi menu"},"tr":{"home":"Ana sayfa","products":"Ürünler","about":"Hakkımızda","contact":"İletişim","welcome":"Mağazamıza hoş geldiniz","image":"Ürün görseli","currency":"USD","buy":"Satın al","added":"Sepete eklendi","open":"Menüyü aç","close":"Menüyü kapat"},"hi":{"home":"होम","products":"उत्पाद","about":"हमारे बारे में","contact":"संपर्क","welcome":"हमारे स्टोर में आपका स्वागत है","image":"उत्पाद की छवि","currency":"USD","buy":"खरीदें","added":"कार्ट में जोड़ा गया","open":"मेनू खोलें","close":"मेनू बंद करें"},"ur":{"home":"ہوم","products":"مصنوعات","about":"ہمارے بارے میں","contact":"رابطہ","welcome":"ہمارے اسٹور میں خوش آمدید","image":"مصنوعے کی تصویر","currency":"USD","buy":"خریدیں","added":"کارٹ میں شامل کر دیا","open":"مینو کھولیں","close":"مینو بند کریں"},"zh":{"home":"首页","products":"商品","about":"关于我们","contact":"联系我们","welcome":"欢迎来到我们的商店","image":"商品图片","currency":"美元","buy":"购买","added":"已加入购物车","open":"打开菜单","close":"关闭菜单"}};
+            const petLabels = {ar:['كل ما يحتاجه حيوانك الأليف 🐾','اكتشف مستلزمات القطط والكلاب: ألعاب، إكسسوارات، أدوات طعام وعناية.','تصفح المنتجات','🐶 مستلزمات الكلاب','🐱 مستلزمات القطط','🧸 ألعاب وإكسسوارات','منتجات الحيوانات الأليفة'],en:['Everything your pet needs 🐾','Discover accessories, toys, feeding and care essentials for cats and dogs.','Explore products','🐶 Dog essentials','🐱 Cat essentials','🧸 Toys & accessories','Pet products'],fr:['Tout pour votre animal 🐾','Accessoires, jouets et articles pour chiens et chats.','Voir les produits','🐶 Pour chiens','🐱 Pour chats','🧸 Jouets et accessoires','Produits pour animaux'],es:['Todo para tu mascota 🐾','Accesorios, juguetes y artículos para perros y gatos.','Ver productos','🐶 Para perros','🐱 Para gatos','🧸 Juguetes y accesorios','Productos para mascotas'],de:['Alles für dein Haustier 🐾','Zubehör, Spielzeug und Pflege für Hunde und Katzen.','Produkte ansehen','🐶 Für Hunde','🐱 Für Katzen','🧸 Spielzeug und Zubehör','Haustierprodukte']};
             const picker = document.getElementById('language-picker');
             let productData = [];
             let language = localStorage.getItem('shopynow-language') || (navigator.language || 'ar').split('-')[0];
@@ -104,7 +105,7 @@
                 grid.replaceChildren();
                 productData.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; image.textContent = tr('image') + ' ' + product.id;
+                    const image = document.createElement('div'); image.className = 'product-image'; image.textContent = product.emoji || (tr('image') + ' ' + product.id);
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = product.price + ' ' + tr('currency');
@@ -116,12 +117,13 @@
                 document.documentElement.lang = language;
                 document.documentElement.dir = ['ar','ur'].includes(language) ? 'rtl' : 'ltr';
                 document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
-                document.title = 'Shopynow - ' + tr('home');
+                document.title = 'Shopynow - ' + (language === 'ar' ? 'مستلزمات الحيوانات الأليفة' : 'Pet supplies');
                 toggle.setAttribute('aria-label', tr('open'));
                 document.getElementById('menu-close').setAttribute('aria-label', tr('close'));
                 const homeExtras = {ar:['اكتشف اختيارات مميزة وتسوق بسهولة من مكان واحد.','تصفح المنتجات','✨ اختيارات متنوعة','📱 تجربة مريحة على الموبايل','🌍 تسوق بلغتك','منتجاتنا'],en:['Discover great finds and shop easily in one place.','Shop products','✨ Great variety','📱 Mobile-friendly shopping','🌍 Shop in your language','Our products'],fr:['Découvrez notre sélection et achetez facilement.','Voir les produits','✨ Choix variés','📱 Facile sur mobile','🌍 Achetez dans votre langue','Nos produits'],es:['Descubre nuestra selección y compra fácilmente.','Ver productos','✨ Gran variedad','📱 Fácil en el móvil','🌍 Compra en tu idioma','Nuestros productos'],de:['Entdecke unsere Auswahl und kaufe bequem ein.','Produkte ansehen','✨ Große Auswahl','📱 Einfach auf dem Handy','🌍 Shoppen in deiner Sprache','Unsere Produkte']};
-                const labels = homeExtras[language] || homeExtras.en;
-                ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i]; });
+                const labels = petLabels[language] || petLabels.en;
+                document.querySelector('[data-i18n="welcome"]').textContent = labels[0];
+                ['hero-subtitle','hero-cta','feature-one','feature-two','feature-three','products'].forEach((id,i) => { document.getElementById(id).textContent = labels[i+1]; });
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
