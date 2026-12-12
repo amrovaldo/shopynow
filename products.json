@@ -1,17 +1,74 @@
 [
   {
     "id": 1,
-    "name": "منتج رقم 1",
-    "price": 100
+    "name": "لعبة كرة للكلاب",
+    "price": 12,
+    "emoji": "🎾",
+    "translations": {
+      "en": "Dog ball toy",
+      "fr": "Balle pour chien",
+      "es": "Pelota para perro",
+      "de": "Hundeball"
+    }
   },
   {
     "id": 2,
-    "name": "منتج رقم 2",
-    "price": 150
+    "name": "وعاء طعام للحيوانات",
+    "price": 18,
+    "emoji": "🥣",
+    "translations": {
+      "en": "Pet feeding bowl",
+      "fr": "Gamelle pour animaux",
+      "es": "Comedero para mascotas",
+      "de": "Futternapf"
+    }
   },
   {
     "id": 3,
-    "name": "منتج رقم 3",
-    "price": 200
+    "name": "طوق قابل للتعديل",
+    "price": 15,
+    "emoji": "🐕",
+    "translations": {
+      "en": "Adjustable pet collar",
+      "fr": "Collier réglable",
+      "es": "Collar ajustable",
+      "de": "Verstellbares Halsband"
+    }
+  },
+  {
+    "id": 4,
+    "name": "لعبة ريشة للقطط",
+    "price": 9,
+    "emoji": "🐈",
+    "translations": {
+      "en": "Cat feather wand",
+      "fr": "Jouet plume pour chat",
+      "es": "Juguete de plumas para gatos",
+      "de": "Katzenangel"
+    }
+  },
+  {
+    "id": 5,
+    "name": "فرشاة تنظيف الفرو",
+    "price": 22,
+    "emoji": "🪮",
+    "translations": {
+      "en": "Pet grooming brush",
+      "fr": "Brosse de toilettage",
+      "es": "Cepillo para mascotas",
+      "de": "Fellbürste"
+    }
+  },
+  {
+    "id": 6,
+    "name": "سرير مريح للحيوانات",
+    "price": 49,
+    "emoji": "🛏️",
+    "translations": {
+      "en": "Cozy pet bed",
+      "fr": "Lit confortable pour animaux",
+      "es": "Cama cómoda para mascotas",
+      "de": "Gemütliches Haustierbett"
+    }
   }
 ]
