@@ -7,10 +7,10 @@ $repo        = getenv('GITHUB_REPOSITORY');
 $branch      = 'main';
 
 if (!$githubToken || !$repo) {
-    die("Error: Missing GITHUB_TOKEN or GITHUB_REPOSITORY.\n");
+    fwrite(STDERR, "Error: Missing GITHUB_TOKEN or GITHUB_REPOSITORY.\n"); exit(1);
 }
 if (!$geminiKey) {
-    die("Error: Missing GENIMI_API_KEY or GEMINI_API_KEY in GitHub Secrets.\n");
+    fwrite(STDERR, "Error: Missing GENIMI_API_KEY or GEMINI_API_KEY in GitHub Secrets.\n"); exit(1);
 }
 
 function getGitHubFile($token, $repo, $branch, $path) {
@@ -98,7 +98,7 @@ function callGeminiAgent($apiKey, $prompt) {
     curl_close($ch);
 
     if ($code < 200 || $code >= 300) {
-        die("Error: Gemini API failed with HTTP {$code}: {$res}\n");
+        fwrite(STDERR, "Error: Gemini API failed with HTTP {$code}\n"); exit(1);
     }
 
     $json = json_decode($res, true);
@@ -139,7 +139,7 @@ EOT;
 $result = callGeminiAgent($geminiKey, $prompt);
 
 if (empty($result['index_html']) || empty($result['style_css'])) {
-    die("Error: Gemini returned incomplete code.\n");
+    fwrite(STDERR, "Error: Gemini returned incomplete code.\n"); exit(1);
 }
 
 $commitMsg = $result['commit_message'] ?? 'AI Agent: Update storefront UI, menu, and language toggle';
