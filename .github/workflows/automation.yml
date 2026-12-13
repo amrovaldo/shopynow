@@ -5,24 +5,38 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   run-script:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
+      - name: Validate automation credentials
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LEGACY_GEMINI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
+        run: |
+          test -n "$GITHUB_TOKEN" || { echo "::error::GITHUB_TOKEN is missing"; exit 1; }
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$LEGACY_GEMINI_API_KEY" ]; then
+            echo "::error::Gemini API key is missing. Add GEMINI_API_KEY to repository Actions secrets."
+            exit 1
+          fi
 
       - name: Run PHP script
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GENIMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
         run: php automation.php
 
-      - name: Commit and push changes
+      - name: Confirm no uncommitted changes
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Auto-update website content via automation" || echo "No changes to commit"
-          git push
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "::error::Automation left uncommitted changes; investigate before next run."
+            exit 1
+          fi
