@@ -1,0 +1,46 @@
+name: Gemini connection check (read only)
+
+on:
+  push:
+    branches: [ 'dot/gemini-connection-check' ]
+    paths: [ '.github/workflows/gemini-connection-check.yml' ]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check Gemini model access
+        shell: bash
+        env:
+          CURRENT_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALIAS_KEY: ${{ secrets.GEMINI_APIKEY }}
+          LEGACY_KEY: ${{ secrets.GENEMI_API_KEY }}
+        run: |
+          if [[ -n "$CURRENT_KEY" ]]; then
+            key="$CURRENT_KEY"
+            source=GEMINI_API_KEY
+          elif [[ -n "$ALIAS_KEY" ]]; then
+            key="$ALIAS_KEY"
+            source=GEMINI_APIKEY
+          elif [[ -n "$LEGACY_KEY" ]]; then
+            key="$LEGACY_KEY"
+            source=GENEMI_API_KEY
+          else
+            echo "::error::None of the three configured repository secret names is available."
+            exit 1
+          fi
+          echo "Secret name available: $source"
+          if ! status="$(curl --proto '=https' --silent --output /dev/null --max-time 20 \
+            --write-out '%{http_code}' --header "x-goog-api-key: $key" \
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash')"; then
+            echo "::error::Unable to reach the Gemini model metadata endpoint."
+            exit 1
+          fi
+          if [[ "$status" != 200 ]]; then
+            echo "::error::Gemini metadata request returned HTTP $status."
+            exit 1
+          fi
+          echo "Gemini accepted the key for gemini-2.5-flash model metadata. No generation or repository writes attempted."
