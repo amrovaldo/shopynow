@@ -18,7 +18,7 @@ jobs:
       - name: Validate automation credentials
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_APIKEY }}
           LEGACY_GEMINI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
         run: |
           test -n "$GITHUB_TOKEN" || { echo "::error::GITHUB_TOKEN is missing"; exit 1; }
@@ -30,7 +30,7 @@ jobs:
       - name: Run PHP script
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_APIKEY }}
           GENIMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
         run: php automation.php
 
