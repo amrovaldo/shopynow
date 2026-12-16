@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopynow - متجرك الإلكتروني</title>
+    <title>Shopynow - مستلزمات الحيوانات الأليفة</title>
+    <meta name="description" content="تصفح مستلزمات القطط والكلاب والألعاب والإكسسوارات وأدوات العناية في Shopynow. متجر تجريبي، والشراء الفعلي غير متاح حاليًا.">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; display: block; min-height: 100vh; }
@@ -260,7 +261,7 @@
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
                 visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = product.name; photo.loading = 'lazy'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
+                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = product.name; photo.loading = 'lazy'; photo.decoding = 'async'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
@@ -286,7 +287,7 @@
                 renderProducts();
             }
             picker.addEventListener('change', () => { language = picker.value; localStorage.setItem('shopynow-language', language); applyLanguage(); });
-            window.addEventListener('popstate',()=>{const c=new URLSearchParams(window.location.search).get('category');category=['dogs','cats','accessories','grooming','feeding','comfort'].includes(c)?c:'all';updateCollectionView();renderFilters();renderProducts()});
+            window.addEventListener('popstate',()=>{const c=new URLSearchParams(window.location.search).get('category');category=['dogs','cats','toys','accessories','grooming','feeding','comfort'].includes(c)?c:'all';updateCollectionView();renderFilters();renderProducts()});
             applyLanguage();
             fetch('products.json')
                 .then(response => { if (!response.ok) throw new Error('Unable to load products'); return response.json(); })
