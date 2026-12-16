@@ -2,7 +2,7 @@
 // GitHub Actions Automation Script - Full AI Agent for Shopynow
 
 $githubToken = getenv('GITHUB_TOKEN');
-$geminiKey   = getenv('GENIMI_API_KEY') ?: getenv('GEMINI_API_KEY');
+$geminiKey   = getenv('GEMINI_API_KEY') ?: getenv('GENIMI_API_KEY');
 $repo        = getenv('GITHUB_REPOSITORY');
 $branch      = 'main';
 
@@ -84,9 +84,10 @@ function callGeminiAgent($apiKey, $prompt) {
     }));
     if (!$eligible) { fwrite(STDERR, "No compatible stable Flash model available.\n"); exit(1); }
     usort($eligible, function ($a, $b) { return strnatcmp($b['name'], $a['name']); });
-    $model = $eligible[0]['name'];
+    foreach ($eligible as $candidate) {
+    $model = $candidate['name'];
     echo "Selected model: {$model}\n";
-    $url = $base . $model . ":generateContent?key=" . urlencode($apiKey);
+    $url = $base . $model . ":generateContent";
     $payload = [
         'contents' => [
             [
@@ -105,9 +106,12 @@ function callGeminiAgent($apiKey, $prompt) {
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST           => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 90,
         CURLOPT_POSTFIELDS     => json_encode($payload),
         CURLOPT_HTTPHEADER     => [
-            "Content-Type: application/json"
+            "Content-Type: application/json",
+            "x-goog-api-key: " . $apiKey
         ]
     ]);
     $res = curl_exec($ch);
@@ -115,12 +119,17 @@ function callGeminiAgent($apiKey, $prompt) {
     curl_close($ch);
 
     if ($code < 200 || $code >= 300) {
-        fwrite(STDERR, "Error: Gemini API failed with HTTP {$code}\n"); exit(1);
+        fwrite(STDERR, "Gemini model {$model} failed with HTTP {$code}\n");
+        if (in_array($code, [400, 404, 429, 500, 502, 503, 504, 0], true)) continue;
+        exit(1);
     }
 
     $json = json_decode($res, true);
     $text = $json['candidates'][0]['content']['parts'][0]['text'] ?? '';
-    return json_decode($text, true);
+    $decoded = json_decode($text, true);
+    if (is_array($decoded)) return $decoded;
+    }
+    fwrite(STDERR, "All compatible Gemini models failed.\n"); exit(1);
 }
 
 echo "Automation task started.\n";
@@ -181,6 +190,6 @@ if (!empty($result['products_json'])) {
 if ($okHtml && $okCss && $okProd) {
     echo "Success: All files updated by Gemini AI.\n";
 } else {
-    echo "Warning: One or more files failed to update.\n";
+    fwrite(STDERR, "One or more files failed to update.\n"); exit(1);
 }
 ?>
