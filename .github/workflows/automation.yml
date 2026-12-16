@@ -27,11 +27,15 @@ jobs:
             exit 1
           fi
 
+      - name: Validate PHP syntax
+        run: php -l automation.php
+
       - name: Run PHP script
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_APIKEY }}
           GENIMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
+          SHOPYNOW_AUDIT: 'true'
         run: php automation.php
 
       - name: Confirm no uncommitted changes
