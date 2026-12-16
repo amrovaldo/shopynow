@@ -69,7 +69,24 @@ function updateGitHubFile($token, $repo, $branch, $path, $newContent, $sha, $mes
 }
 
 function callGeminiAgent($apiKey, $prompt) {
-    $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . urlencode($apiKey);
+    $base = "https://generativelanguage.googleapis.com/v1beta/";
+    $ch = curl_init($base . "models?pageSize=1000");
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_HTTPHEADER => ["x-goog-api-key: " . $apiKey]]);
+    $raw = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($status !== 200) { fwrite(STDERR, "Model discovery failed: HTTP {$status}\n"); exit(1); }
+    $models = json_decode($raw, true)['models'] ?? [];
+    $eligible = array_values(array_filter($models, function ($m) {
+        return in_array('generateContent', $m['supportedGenerationMethods'] ?? [], true)
+            && preg_match('~^models/gemini-[0-9].*flash~', $m['name'] ?? '')
+            && !preg_match('~image|audio|tts|live|preview|experimental~i', $m['name']);
+    }));
+    if (!$eligible) { fwrite(STDERR, "No compatible stable Flash model available.\n"); exit(1); }
+    usort($eligible, function ($a, $b) { return strnatcmp($b['name'], $a['name']); });
+    $model = $eligible[0]['name'];
+    echo "Selected model: {$model}\n";
+    $url = $base . $model . ":generateContent?key=" . urlencode($apiKey);
     $payload = [
         'contents' => [
             [
@@ -107,6 +124,12 @@ function callGeminiAgent($apiKey, $prompt) {
 }
 
 echo "Automation task started.\n";
+if (getenv('SHOPYNOW_ALLOW_WRITES') !== 'true') {
+    $probe = callGeminiAgent($geminiKey, 'Return only JSON: {"ok":true}');
+    if (($probe['ok'] ?? false) !== true) { fwrite(STDERR, "Gemini probe failed.\n"); exit(1); }
+    echo "Gemini connection verified; storefront unchanged.\n";
+    exit(0);
+}
 
 $currentHtml = getGitHubFile($githubToken, $repo, $branch, 'index.html');
 $currentCss  = getGitHubFile($githubToken, $repo, $branch, 'style.css');
