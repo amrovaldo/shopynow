@@ -2,7 +2,7 @@
 // GitHub Actions Automation Script - Full AI Agent for Shopynow
 
 $githubToken = getenv('GITHUB_TOKEN');
-$geminiKey   = getenv('GEMINI_API_KEY') ?: getenv('GENIMI_API_KEY');
+$geminiKey   = getenv('GEMINI_API_KEY') ?: getenv('GENEMI_API_KEY') ?: getenv('GEMINI_APIKEY') ?: getenv('GENIMI_API_KEY');
 $repo        = getenv('GITHUB_REPOSITORY');
 $branch      = 'main';
 
@@ -10,7 +10,7 @@ if (!$githubToken || !$repo) {
     fwrite(STDERR, "Error: Missing GITHUB_TOKEN or GITHUB_REPOSITORY.\n"); exit(1);
 }
 if (!$geminiKey) {
-    fwrite(STDERR, "Error: Missing GENIMI_API_KEY or GEMINI_API_KEY in GitHub Secrets.\n"); exit(1);
+    fwrite(STDERR, "Error: Missing Gemini API key in GitHub Secrets.\n"); exit(1);
 }
 
 function getGitHubFile($token, $repo, $branch, $path) {
