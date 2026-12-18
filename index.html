@@ -235,6 +235,10 @@
                 cartDetails.replaceChildren();
                 items.forEach(p=>{const line=document.createElement('p');line.textContent=((p.translations||{})[language]||p.name)+' × '+cart[p.id]+' — '+formatMarketAmount(unitMarketAmount(p.price)*cart[p.id]);const b=document.createElement('button');b.textContent=t.remove;b.onclick=()=>{delete cart[p.id];renderCart()};line.append(b);cartDetails.append(line)});
                 const note=document.createElement('p');note.textContent=t.preview;cartDetails.append(note);
+                const demo=document.createElement('button');demo.type='button';demo.textContent=language==='ar'?'محاكاة طلب تجريبي':'Simulate test order';
+                const result=document.createElement('p');result.setAttribute('role','status');
+                demo.onclick=()=>{const total=items.reduce((n,p)=>n+unitMarketAmount(p.price)*cart[p.id],0);result.textContent=(language==='ar'?'نجحت محاكاة الطلب — لم يتم الدفع أو إرسال الطلب. الإجمالي التجريبي: ':'Order simulation successful — no payment or order submitted. Test subtotal: ')+formatMarketAmount(total);};
+                cartDetails.append(demo,result);
             }
             document.getElementById('cart-toggle').onclick=()=>{cartDetails.hidden=!cartDetails.hidden;renderCart()};
             catalogSearch.addEventListener('input',()=>{searchTerm=catalogSearch.value.trim().toLocaleLowerCase();renderProducts()});
