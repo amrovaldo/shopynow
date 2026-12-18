@@ -230,10 +230,10 @@
             function renderCart(){
                 const items=productData.filter(p=>cart[p.id]>0);const count=items.reduce((n,p)=>n+cart[p.id],0);
                 cartBar.hidden=!count; if(!count){cartDetails.hidden=true;return;}
-                const t=uiText();document.getElementById('cart-summary').textContent=t.cart+' ('+count+') · '+displayPrice(items.reduce((n,p)=>n+p.price*cart[p.id],0));
+                const t=uiText();document.getElementById('cart-summary').textContent=t.cart+' ('+count+') · '+formatMarketAmount(items.reduce((n,p)=>n+unitMarketAmount(p.price)*cart[p.id],0));
                 document.getElementById('cart-toggle').textContent=cartDetails.hidden?t.view:t.hide;
                 cartDetails.replaceChildren();
-                items.forEach(p=>{const line=document.createElement('p');line.textContent=((p.translations||{})[language]||p.name)+' × '+cart[p.id]+' — '+displayPrice(p.price*cart[p.id]);const b=document.createElement('button');b.textContent=t.remove;b.onclick=()=>{delete cart[p.id];renderCart()};line.append(b);cartDetails.append(line)});
+                items.forEach(p=>{const line=document.createElement('p');line.textContent=((p.translations||{})[language]||p.name)+' × '+cart[p.id]+' — '+formatMarketAmount(unitMarketAmount(p.price)*cart[p.id]);const b=document.createElement('button');b.textContent=t.remove;b.onclick=()=>{delete cart[p.id];renderCart()};line.append(b);cartDetails.append(line)});
                 const note=document.createElement('p');note.textContent=t.preview;cartDetails.append(note);
             }
             document.getElementById('cart-toggle').onclick=()=>{cartDetails.hidden=!cartDetails.hidden;renderCart()};
@@ -251,9 +251,12 @@
                 while (![0,5,9].includes(n % 10)) n++;
                 return n;
             }
-            function displayPrice(usd) {
+            function unitMarketAmount(usd) {
+                return attractivePrice(Number(usd) * markets[country].rate);
+            }
+            function displayPrice(usd) { return formatMarketAmount(unitMarketAmount(usd)); }
+            function formatMarketAmount(amount) {
                 const market = markets[country];
-                const amount = attractivePrice(Number(usd) * market.rate);
                 return new Intl.NumberFormat(language === 'ar' ? 'ar-AE' : 'en-US', {maximumFractionDigits:0}).format(amount) + ' ' + market.currency;
             }
             countryPicker.addEventListener('change', () => { country = countryPicker.value; localStorage.setItem('shopynow-country',country); renderProducts(); });
