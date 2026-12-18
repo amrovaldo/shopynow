@@ -238,7 +238,14 @@
                 const demo=document.createElement('button');demo.type='button';demo.textContent=language==='ar'?'محاكاة طلب تجريبي':'Simulate test order';
                 const result=document.createElement('p');result.setAttribute('role','status');
                 demo.onclick=()=>{const total=items.reduce((n,p)=>n+unitMarketAmount(p.price)*cart[p.id],0);result.textContent=(language==='ar'?'نجحت محاكاة الطلب — لم يتم الدفع أو إرسال الطلب. الإجمالي التجريبي: ':'Order simulation successful — no payment or order submitted. Test subtotal: ')+formatMarketAmount(total);};
-                cartDetails.append(demo,result);
+                const shipping=document.createElement('p');
+                shipping.textContent=language==='ar'?'الشحن إلى السوق المحدد: '+country+' — التكلفة والمدة غير مؤكدتين. لا يشمل الإجمالي التجريبي الشحن أو الضرائب.':'Shipping destination market: '+country+' — cost and delivery time unverified. Test subtotal excludes shipping and taxes.';
+                const outcome=document.createElement('select');outcome.setAttribute('aria-label',language==='ar'?'نتيجة الدفع المحاكى':'Simulated payment outcome');
+                for(const [value,label] of [['success',language==='ar'?'محاكاة النجاح':'Simulate success'],['declined',language==='ar'?'محاكاة الرفض':'Simulate decline']]){const option=document.createElement('option');option.value=value;option.textContent=label;outcome.append(option);}
+                const simulate=demo.onclick;
+                outcome.onchange=()=>{result.textContent='';};
+                demo.onclick=()=>{if(outcome.value==='declined'){result.textContent=language==='ar'?'تمت محاكاة رفض الدفع. لم يتم خصم أي مبلغ.':'Simulated payment declined. No money charged.';return;}simulate();};
+                cartDetails.append(shipping,outcome,demo,result);
             }
             document.getElementById('cart-toggle').onclick=()=>{cartDetails.hidden=!cartDetails.hidden;renderCart()};
             catalogSearch.addEventListener('input',()=>{searchTerm=catalogSearch.value.trim().toLocaleLowerCase();renderProducts()});
