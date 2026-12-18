@@ -110,6 +110,7 @@
         .product-info{display:flex;flex-direction:column;gap:8px}
         .product-title{font-size:1.03rem;line-height:1.45;margin:0;min-height:2.9em}
         .product-price{font-size:1.15rem;margin:0}
+        .product-description{font-size:.86rem;line-height:1.55;color:#526159;margin:0;overflow-wrap:anywhere}
         .buy-btn{margin-top:auto;min-height:46px;font-weight:650}
         .category-filter:focus-visible,.buy-btn:focus-visible,.menu-toggle:focus-visible,.catalog-search:focus-visible{outline:3px solid #77ae91;outline-offset:3px}
         @media(max-width:600px){
@@ -263,16 +264,21 @@
             function renderProducts() {
                 const grid = document.getElementById('products-grid');
                 grid.replaceChildren();
-                const visible=productData.filter(product=>(category==='all'||(category==='dogs'||category==='cats' ? (product.petTypes||[]).includes(category) : (category==='accessories' ? ['accessories','toys'].includes(product.category) : product.category===category)))&&(!searchTerm||[product.name,...Object.values(product.translations||{})].some(v=>v.toLocaleLowerCase().includes(searchTerm))));
+                const visible=productData.filter(product=>(category==='all'||(category==='dogs'||category==='cats' ? (product.petTypes||[]).includes(category) : (category==='accessories' ? ['accessories','toys'].includes(product.category) : product.category===category)))&&(!searchTerm||[product.name,...Object.values(product.translations||{}),...Object.values(product.descriptions||{})].some(v=>typeof v==='string'&&v.toLocaleLowerCase().includes(searchTerm))));
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
                 visible.forEach(product => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = product.name; photo.loading = 'lazy'; photo.decoding = 'async'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
+                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = (product.translations && product.translations[language]) || product.name; photo.loading = 'lazy'; photo.decoding = 'async'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = (product.translations && product.translations[language]) || product.name;
+                    const descriptionLanguage = product.descriptions?.[language] ? language : (product.descriptions?.en ? 'en' : 'ar');
+                    const description = document.createElement('p'); description.className = 'product-description'; description.lang = descriptionLanguage; description.dir = descriptionLanguage === 'ar' ? 'rtl' : 'ltr'; description.textContent = product.descriptions?.[descriptionLanguage] || '';
                     const price = document.createElement('p'); price.className = 'product-price'; price.textContent = displayPrice(product.price);
                     const buy = document.createElement('button'); buy.className = 'buy-btn'; buy.textContent = uiText().add; buy.addEventListener('click', () => { cart[product.id]=(cart[product.id]||0)+1;renderCart(); });
-                    if(product.preview){const note=document.createElement('small');note.textContent=language==='ar'?'منتج مقترح · صورة وسعر توضيحيان':'Concept listing · indicative price';note.style.color='#6b756d';info.append(name,note,price,buy);}else{info.append(name,price,buy);} card.append(image, info); grid.append(card);
+                    info.append(name);
+                    if(description.textContent) info.append(description);
+                    if(product.preview){const note=document.createElement('small');note.textContent=language==='ar'?'منتج مقترح · صورة وسعر توضيحيان':'Concept listing · indicative price';note.style.color='#6b756d';info.append(note);}
+                    info.append(price,buy); card.append(image, info); grid.append(card);
                 });
                 renderCart();
             }
