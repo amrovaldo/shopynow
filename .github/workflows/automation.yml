@@ -19,7 +19,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_APIKEY }}
-          LEGACY_GEMINI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
+          LEGACY_GEMINI_API_KEY: ${{ secrets.GENEMI_API_KEY || secrets.GENIMI_API_KEY }}
         run: |
           test -n "$GITHUB_TOKEN" || { echo "::error::GITHUB_TOKEN is missing"; exit 1; }
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$LEGACY_GEMINI_API_KEY" ]; then
@@ -34,7 +34,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_APIKEY }}
-          GENIMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
+          GENEMI_API_KEY: ${{ secrets.GENEMI_API_KEY }}
+          GENIMI_API_KEY: ${{ secrets.GENIMI_API_KEY }}
           SHOPYNOW_AUDIT: 'true'
         run: php automation.php
 
