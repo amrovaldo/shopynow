@@ -41,7 +41,7 @@ jobs:
 
       - name: Confirm no uncommitted changes
         run: |
-          if ! git diff --quiet || ! git diff --cached --quiet; then
+          if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
             echo "::error::Automation left uncommitted changes; investigate before next run."
             exit 1
           fi
