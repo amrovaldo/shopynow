@@ -38,36 +38,6 @@ function getGitHubFile($token, $repo, $branch, $path) {
     return ['sha' => null, 'content' => ''];
 }
 
-function updateGitHubFile($token, $repo, $branch, $path, $newContent, $sha, $message) {
-    $url = "https://api.github.com/repos/{$repo}/contents/{$path}";
-    $payload = [
-        'message' => $message,
-        'content' => base64_encode($newContent),
-        'branch'  => $branch
-    ];
-    if ($sha) {
-        $payload['sha'] = $sha;
-    }
-
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CUSTOMREQUEST  => 'PUT',
-        CURLOPT_POSTFIELDS     => json_encode($payload),
-        CURLOPT_HTTPHEADER     => [
-            "Authorization: token {$token}",
-            "User-Agent: PHP-AI-Agent",
-            "Accept: application/vnd.github.v3+json",
-            "Content-Type: application/json"
-        ]
-    ]);
-    $res = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    return $code >= 200 && $code < 300;
-}
-
 function callGeminiAgent($apiKey, $prompt) {
     $base = "https://generativelanguage.googleapis.com/v1beta/";
     $ch = curl_init($base . "models?pageSize=1000");
@@ -133,7 +103,7 @@ function callGeminiAgent($apiKey, $prompt) {
 }
 
 echo "Automation task started.\n";
-if (getenv('SHOPYNOW_ALLOW_WRITES') !== 'true' && getenv('SHOPYNOW_AUDIT') !== 'true') {
+if (getenv('SHOPYNOW_AUDIT') !== 'true') {
     $probe = callGeminiAgent($geminiKey, 'Return only JSON: {"ok":true}');
     if (($probe['ok'] ?? false) !== true) { fwrite(STDERR, "Gemini probe failed.\n"); exit(1); }
     echo "Gemini connection verified; storefront unchanged.\n";
@@ -156,56 +126,5 @@ if (getenv('SHOPYNOW_AUDIT') === 'true') {
     exit(0);
 }
 
-$currentHtml = getGitHubFile($githubToken, $repo, $branch, 'index.html');
-$currentCss  = getGitHubFile($githubToken, $repo, $branch, 'style.css');
-$currentProd = getGitHubFile($githubToken, $repo, $branch, 'products.json');
-
-$prompt = <<<EOT
-You are an expert e-commerce frontend developer maintaining the Shopynow storefront.
-Update the storefront files to ensure:
-1. Responsive navigation: clean horizontal top navbar on desktop (>=768px) and a sleek slide-over hamburger drawer on mobile (<768px).
-2. Full working multi-language toggle (English, Arabic with proper RTL layout switching, and French).
-3. Modern, clean, mobile-first e-commerce UI in style.css.
-4. Dynamically load products from products.json in index.html.
-
-Return ONLY a valid JSON object with exact keys:
-- "commit_message": short git commit message
-- "index_html": full updated index.html code
-- "style_css": full updated style.css code
-- "products_json": full updated products.json (keep existing products if valid, or provide clean sample array)
-
-CURRENT index.html:
-{$currentHtml['content']}
-
-CURRENT style.css:
-{$currentCss['content']}
-
-CURRENT products.json:
-{$currentProd['content']}
-EOT;
-
-$result = callGeminiAgent($geminiKey, $prompt);
-
-if (empty($result['index_html']) || empty($result['style_css'])) {
-    fwrite(STDERR, "Error: Gemini returned incomplete code.\n"); exit(1);
-}
-
-$commitMsg = $result['commit_message'] ?? 'AI Agent: Update storefront UI, menu, and language toggle';
-
-$okHtml = updateGitHubFile($githubToken, $repo, $branch, 'index.html', $result['index_html'], $currentHtml['sha'], $commitMsg);
-$okCss  = updateGitHubFile($githubToken, $repo, $branch, 'style.css', $result['style_css'], $currentCss['sha'], $commitMsg);
-
-$okProd = true;
-if (!empty($result['products_json'])) {
-    $prodStr = is_array($result['products_json'])
-        ? json_encode($result['products_json'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-        : $result['products_json'];
-    $okProd = updateGitHubFile($githubToken, $repo, $branch, 'products.json', $prodStr, $currentProd['sha'], $commitMsg);
-}
-
-if ($okHtml && $okCss && $okProd) {
-    echo "Success: All files updated by Gemini AI.\n";
-} else {
-    fwrite(STDERR, "One or more files failed to update.\n"); exit(1);
-}
-?>
+fwrite(STDERR, "Direct AI storefront writes are disabled; use reviewed changes.\n");
+exit(1);
