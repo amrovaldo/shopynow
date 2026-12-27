@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/catalog-readiness-check.cjs
+      - run: node scripts/storefront-smoke.cjs
       - name: Validate PHP syntax and offline audit
         run: |
           php -l automation.php
