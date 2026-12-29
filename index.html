@@ -305,9 +305,9 @@
                 }
                 const visible=productData.filter(product=>(category==='all'||(category==='dogs'||category==='cats' ? (product.petTypes||[]).includes(category) : (category==='accessories' ? ['accessories','toys'].includes(product.category) : product.category===category)))&&(!searchTerm||[product.name,...Object.values(product.translations||{}),...Object.values(product.descriptions||{})].some(v=>typeof v==='string'&&v.toLocaleLowerCase().includes(searchTerm))));
                 if(!visible.length){const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=uiText().empty;grid.append(empty)}
-                visible.forEach(product => {
+                visible.forEach((product, index) => {
                     const card = document.createElement('div'); card.className = 'product-card';
-                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = productName(product); photo.loading = 'lazy'; photo.decoding = 'async'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
+                    const image = document.createElement('div'); image.className = 'product-image'; const photo = document.createElement('img'); photo.src = product.image || ''; photo.alt = productName(product); photo.loading = index < 2 ? 'eager' : 'lazy'; if (index === 0) photo.fetchPriority = 'high'; photo.decoding = 'async'; photo.onerror = () => { photo.remove(); image.style.fontSize = '2rem'; image.textContent = product.emoji || tr('image'); }; if (product.image) image.append(photo); else { image.style.fontSize='4rem'; image.textContent=product.emoji || '🐾'; }
                     const info = document.createElement('div'); info.className = 'product-info';
                     const name = document.createElement('h2'); name.className = 'product-title'; name.textContent = productName(product);
                     const descriptionLanguage = product.descriptions?.[language] ? language : (product.descriptions?.en ? 'en' : 'ar');
